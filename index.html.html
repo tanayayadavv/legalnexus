@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Nexus - Law Made Easy</title>
+    <!-- Custom CSS (no framework dependency) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0F1E36;
+            --cream: #FDFBF7;
+            --cream-dark: #F5EFEB;
+            --burgundy: #6B1D2F;
+            --text-dark: #2B2B2B;
+            --border: #D1C7BD;
+            --parchment: #F2EFE9;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Constantia', 'Georgia', 'Garamond', serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.parchment-mode {
+            background-color: var(--parchment);
+        }
+
+        .serif-title {
+            font-family: 'Cinzel', 'Constantia', 'Georgia', serif;
+        }
+
+        /* Classic Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--burgundy);
+        }
+
+        /* Custom active state for Navigation tabs */
+        .nav-tab-active {
+            color: var(--burgundy) !important;
+            border-bottom: 2px solid var(--burgundy) !important;
+            background-color: rgba(107, 29, 47, 0.04);
+        }
+
+        /* Card flip effect for mentorship study module */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+
+        .quiz-option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            border-color: var(--burgundy) !important;
+            background-color: var(--cream-dark) !important;
+        }
+        .badge-law {
+            font-size: 11px;
+            padding: 2px 6px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .flip-card-front {
+            background-color: var(--cream-dark);
+            color: var(--navy);
+        }
+
+        .flip-card-back {
+            background-color: var(--navy);
+            color: var(--cream);
+            transform: rotateY(180deg);
+        }
+
+        /* Print Media Overrides for Flawless Blueprint Generation */
+        @media print {
+            body {
+                background: #FFF !important;
+                color: #000 !important;
+            }
+            .no-print, header, nav, .sos-banner, button, .interactive-form {
+                display: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .app-section {
+                display: none !important;
+            }
+            #templates {
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            #template-display {
+                display: block !important;
+            }
+            pre {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                overflow-y: visible !important;
+                max-height: none !important;
+                font-size: 11pt !important;
+                line-height: 1.5 !important;
+                white-space: pre-wrap !important;
+            }
+        }
+
+        /* ============================================================
+           VANILLA CSS UTILITY LAYER (replaces Tailwind CDN)
+           Mirrors exactly the utility classes used throughout this
+           page so no external framework is required.
+           ============================================================ */
+
+        /* ---- Base reset (mirrors the parts of Tailwind preflight this page relied on) ---- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: var(--border);
+        }
+        h1, h2, h3, h4, h5, h6 { margin: 0; font-size: inherit; font-weight: inherit; }
+        p, ul, ol { margin: 0; }
+        ul, ol { padding: 0; list-style: none; }
+        button {
+            font-family: inherit; font-size: 100%; line-height: inherit; color: inherit;
+            margin: 0; padding: 0; background-color: transparent; background-image: none;
+            cursor: pointer; text-align: inherit;
+        }
+        input, select, textarea {
+            font-family: inherit; font-size: 100%; line-height: inherit; color: inherit;
+            margin: 0; padding: 0; background-color: transparent;
+        }
+        a { color: inherit; text-decoration: inherit; }
+
+        /* ---- Display & Position ---- */
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+        .hidden { display: none; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-grow { flex-grow: 1; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .top-0 { top: 0; }
+        .top-3 { top: 0.75rem; }
+        .top-4 { top: 1rem; }
+        .right-4 { right: 1rem; }
+        .right-6 { right: 1.5rem; }
+        .bottom-6 { bottom: 1.5rem; }
+        .z-50 { z-index: 50; }
+
+        /* ---- Flexbox & Grid alignment ---- */
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-start { justify-content: flex-start; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+
+        /* ---- Spacing: margin ---- */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+        .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+
+        /* ---- Spacing: padding ---- */
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pt-4 { padding-top: 1rem; }
+        .pt-5 { padding-top: 1.25rem; }
+        .pt-6 { padding-top: 1.5rem; }
+        .pt-8 { padding-top: 2rem; }
+        .pb-1 { padding-bottom: 0.25rem; }
+        .pb-2 { padding-bottom: 0.5rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .pr-0 { padding-right: 0; }
+        .pr-2 { padding-right: 0.5rem; }
+        .pl-5 { padding-left: 1.25rem; }
+
+        /* ---- Spacing: gap between siblings (Tailwind's space-x/space-y) ---- */
+        .space-x-2 > * + * { margin-left: 0.5rem; }
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .divide-y > * + * { border-top-width: 1px; }
+        .divide-\[\#D1C7BD\] > * + * { border-color: #D1C7BD; }
+
+        /* ---- Sizing ---- */
+        .w-full { width: 100%; }
+        .w-2\.5 { width: 0.625rem; }
+        .h-2\.5 { height: 0.625rem; }
+        .h-fit { height: fit-content; }
+        .min-h-screen { min-height: 100vh; }
+        .min-h-\[80px\] { min-height: 80px; }
+        .min-h-\[150px\] { min-height: 150px; }
+        .min-h-\[160px\] { min-height: 160px; }
+        .min-h-\[300px\] { min-height: 300px; }
+        .max-h-\[500px\] { max-height: 500px; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-w-5xl { max-width: 64rem; }
+        .max-w-7xl { max-width: 80rem; }
+
+        /* ---- Typography ---- */
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-md { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-\[10px\] { font-size: 10px; }
+        .font-normal { font-weight: 400; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+        .italic { font-style: italic; }
+        .not-italic { font-style: normal; }
+        .underline { text-decoration: underline; }
+        .uppercase { text-transform: uppercase; }
+        .text-center { text-align: center; }
+        .text-justify { text-align: justify; }
+        .leading-relaxed { line-height: 1.625; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .whitespace-pre-wrap { white-space: pre-wrap; }
+
+        /* ---- Colors: brand (CSS variables already declared above) ---- */
+        .bg-\[\#0F1E36\] { background-color: #0F1E36; }
+        .bg-\[\#6B1D2F\] { background-color: #6B1D2F; }
+        .bg-\[\#F5EFEB\] { background-color: #F5EFEB; }
+        .bg-\[\#FDFBF7\] { background-color: #FDFBF7; }
+        .bg-white { background-color: #FFFFFF; }
+        .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+        .text-\[\#0F1E36\] { color: #0F1E36; }
+        .text-\[\#6B1D2F\] { color: #6B1D2F; }
+        .text-\[\#2B2B2B\] { color: #2B2B2B; }
+        .text-\[\#D1C7BD\] { color: #D1C7BD; }
+        .text-\[\#D1C7BD\]\/80 { color: rgba(209, 199, 189, 0.8); }
+        .text-\[\#F5EFEB\] { color: #F5EFEB; }
+        .text-\[\#FDFBF7\] { color: #FDFBF7; }
+        .text-white { color: #FFFFFF; }
+        .border-\[\#6B1D2F\] { border-color: #6B1D2F; }
+        .border-\[\#D1C7BD\] { border-color: #D1C7BD; }
+        .border-\[\#D1C7BD\]\/20 { border-color: rgba(209, 199, 189, 0.2); }
+        .border-\[\#D1C7BD\]\/40 { border-color: rgba(209, 199, 189, 0.4); }
+        .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+        .border-transparent { border-color: transparent; }
+
+        /* ---- Colors: standard palette swatches used for status badges ---- */
+        .bg-gray-50 { background-color: #F9FAFB; }
+        .bg-gray-200 { background-color: #E5E7EB; }
+        .bg-red-50 { background-color: #FEF2F2; }
+        .bg-red-400 { background-color: #F87171; }
+        .bg-red-800 { background-color: #991B1B; }
+        .bg-orange-50 { background-color: #FFF7ED; }
+        .bg-amber-50 { background-color: #FFFBEB; }
+        .bg-amber-800 { background-color: #92400E; }
+        .bg-green-50 { background-color: #F0FDF4; }
+        .bg-green-100 { background-color: #DCFCE7; }
+        .bg-teal-800 { background-color: #115E59; }
+        .border-gray-200 { border-color: #E5E7EB; }
+        .border-red-200 { border-color: #FECACA; }
+        .border-orange-200 { border-color: #FED7AA; }
+        .border-amber-200 { border-color: #FDE68A; }
+        .border-green-200 { border-color: #BBF7D0; }
+        .text-gray-500 { color: #6B7280; }
+        .text-gray-600 { color: #4B5563; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-800 { color: #1F2937; }
+        .text-red-700 { color: #B91C1C; }
+        .text-orange-700 { color: #C2410C; }
+        .text-amber-900 { color: #78350F; }
+        .text-amber-950 { color: #451A03; }
+        .text-green-700 { color: #15803D; }
+        .text-green-800 { color: #166534; }
+        .text-green-900 { color: #14532D; }
+        .text-blue-700 { color: #1D4ED8; }
+
+        /* ---- Borders & radius ---- */
+        .border { border-width: 1px; }
+        .border-2 { border-width: 2px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-b-2 { border-bottom-width: 2px; }
+        .border-b-4 { border-bottom-width: 4px; }
+        .border-t { border-top-width: 1px; }
+        .border-t-2 { border-top-width: 2px; }
+        .border-t-4 { border-top-width: 4px; }
+        .border-l-4 { border-left-width: 4px; }
+        .border-r { border-right-width: 1px; }
+        .border-y { border-top-width: 1px; border-bottom-width: 1px; }
+        .rounded { border-radius: 0.25rem; }
+        .rounded-sm { border-radius: 0.125rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* ---- Shadows ---- */
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+        .shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+
+        /* ---- Effects, cursor, overflow ---- */
+        .opacity-0 { opacity: 0; }
+        .opacity-90 { opacity: 0.9; }
+        .opacity-100 { opacity: 1; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .outline-none { outline: none; }
+        .overflow-x-auto { overflow-x: auto; }
+        .overflow-y-auto { overflow-y: auto; }
+        .list-disc { list-style-type: disc; }
+
+        /* ---- Transitions, transforms & animation ---- */
+        .transform { /* translate utilities below set the transform value directly */ }
+        .translate-y-0 { transform: translateY(0); }
+        .translate-y-2 { transform: translateY(0.5rem); }
+        .transition {
+            transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .duration-150 { transition-duration: 150ms; }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+
+        /* ---- Hover & focus states ---- */
+        .hover\:bg-\[\#0F1E36\]:hover { background-color: #0F1E36; }
+        .hover\:bg-\[\#6B1D2F\]:hover { background-color: #6B1D2F; }
+        .hover\:bg-gray-50:hover { background-color: #F9FAFB; }
+        .hover\:bg-red-800:hover { background-color: #991B1B; }
+        .hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, 0.2); }
+        .hover\:bg-opacity-90:hover { filter: brightness(0.92); }
+        .hover\:text-\[\#6B1D2F\]:hover { color: #6B1D2F; }
+        .hover\:text-\[\#FDFBF7\]:hover { color: #FDFBF7; }
+        .hover\:text-white:hover { color: #FFFFFF; }
+        .hover\:underline:hover { text-decoration: underline; }
+        .hover\:scale-110:hover { transform: scale(1.1); }
+        .focus\:outline-none:focus { outline: none; }
+        .focus\:border-\[\#6B1D2F\]:focus { border-color: #6B1D2F; }
+
+        /* ---- Responsive: sm (>=640px) ---- */
+        @media (min-width: 640px) {
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:p-7 { padding: 1.75rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+        }
+
+        /* ---- Responsive: md (>=768px) ---- */
+        @media (min-width: 768px) {
+            .md\:col-span-1 { grid-column: span 1 / span 1; }
+            .md\:col-span-2 { grid-column: span 2 / span 2; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .md\:justify-center { justify-content: center; }
+            .md\:pr-6 { padding-right: 1.5rem; }
+        }
+
+        /* ---- Responsive: lg (>=1024px) ---- */
+        @media (min-width: 1024px) {
+            .lg\:col-span-1 { grid-column: span 1 / span 1; }
+            .lg\:col-span-2 { grid-column: span 2 / span 2; }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER -->
+    <header class="no-print bg-[#0F1E36] text-[#FDFBF7] py-8 px-4 border-b-4 border-[#6B1D2F] text-center shadow-md relative">
+        <h1 class="serif-title text-4xl sm:text-5xl font-semibold tracking-wider mb-2">LEGAL NEXUS</h1>
+        <p class="italic text-md sm:text-lg text-[#F5EFEB] opacity-90">Law Made Easy</p>
+        
+        <!-- Premium parchment layout reading toggle -->
+        <button onclick="toggleParchmentMode()" class="absolute top-4 right-4 bg-white/10 hover:bg-white/20 text-xs text-white px-3 py-1.5 border border-white/20 transition duration-150">
+            📖 Reading Mode
+        </button>
+    </header>
+
+    <!-- PERSISTENT SOS / EMERGENCY BANNER -->
+    <div class="no-print bg-[#6B1D2F] text-[#FDFBF7] py-3 px-4 text-center shadow-inner">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <span class="text-sm font-semibold tracking-wider flex items-center gap-2">
+                <span class="animate-pulse h-2.5 w-2.5 rounded-full bg-red-400 inline-block"></span>
+                EMERGENCY RIGHTS PORTAL
+            </span>
+            <div class="flex flex-wrap justify-center gap-2 text-xs">
+                <button onclick="triggerSOS('police')" class="px-3 py-1 bg-white/10 hover:bg-white/20 transition duration-150 border border-white/20">Detained by Police?</button>
+                <button onclick="triggerSOS('fir')" class="px-3 py-1 bg-white/10 hover:bg-white/20 transition duration-150 border border-white/20">Refused FIR?</button>
+                <button onclick="triggerSOS('arrest')" class="px-3 py-1 bg-white/10 hover:bg-white/20 transition duration-150 border border-white/20">Arrest Safeguards</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="no-print bg-[#F5EFEB] border-b border-[#D1C7BD] sticky top-0 z-50 overflow-x-auto whitespace-nowrap">
+        <div class="max-w-7xl mx-auto flex justify-start md:justify-center">
+            <button onclick="switchTab('explainer')" id="tab-explainer" class="nav-tab-active px-5 py-4 text-sm sm:text-base font-semibold tracking-wide text-[#0F1E36] border-b-2 border-transparent hover:text-[#6B1D2F] transition duration-200">Rights Explainer</button>
+            <button onclick="switchTab('converter')" id="tab-converter" class="px-5 py-4 text-sm sm:text-base font-semibold tracking-wide text-[#0F1E36] border-b-2 border-transparent hover:text-[#6B1D2F] transition duration-200">IPC-to-BNS Converter</button>
+            <button onclick="switchTab('aid')" id="tab-aid" class="px-5 py-4 text-sm sm:text-base font-semibold tracking-wide text-[#0F1E36] border-b-2 border-transparent hover:text-[#6B1D2F] transition duration-200">All India Directories</button>
+            <button onclick="switchTab('templates')" id="tab-templates" class="px-5 py-4 text-sm sm:text-base font-semibold tracking-wide text-[#0F1E36] border-b-2 border-transparent hover:text-[#6B1D2F] transition duration-200">Legal Templates</button>
+            <button onclick="switchTab('glossary')" id="tab-glossary" class="px-5 py-4 text-sm sm:text-base font-semibold tracking-wide text-[#0F1E36] border-b-2 border-transparent hover:text-[#6B1D2F] transition duration-200">Legal Glossary & Quiz</button>
+            <button onclick="switchTab('about')" id="tab-about" class="px-5 py-4 text-sm sm:text-base font-semibold tracking-wide text-[#0F1E36] border-b-2 border-transparent hover:text-[#6B1D2F] transition duration-200">About Me</button>
+        </div>
+    </nav>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 py-8">
+
+        <!-- DYNAMIC MODAL / TOAST EMERGENCY SCREEN -->
+        <div id="sos-modal" class="hidden no-print mb-8 bg-[#FDFBF7] border-2 border-[#6B1D2F] p-6 shadow-xl relative animate-fade-in">
+            <button onclick="closeSOS()" class="absolute top-3 right-4 text-2xl text-[#6B1D2F] font-bold hover:scale-110 transition">&times;</button>
+            <h3 class="text-xl serif-title text-[#6B1D2F] font-semibold mb-3 border-b border-[#D1C7BD] pb-2" id="sos-title">Emergency Alert Info</h3>
+            <div id="sos-content" class="text-sm space-y-3"></div>
+        </div>
+
+        <!-- SECTION 1: RIGHTS EXPLAINER -->
+        <section id="explainer" class="app-section block bg-white border border-[#D1C7BD] p-6 sm:p-10 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-normal text-[#0F1E36] mb-6 border-b border-[#D1C7BD] pb-3">Know Your Fundamental Rights</h2>
+            <p class="text-sm italic mb-6 text-gray-600">Select a situation below to explore simple, non-technical explanations of statutory protections, relevant next steps, and official procedural pathways.</p>
+
+            <div class="space-y-6">
+                <div>
+                    <label for="scenario-select" class="block font-semibold mb-2 text-[#0F1E36]">Select Common Dispute/Scenario:</label>
+                    <select id="scenario-select" onchange="updateScenario()" class="w-full p-3 bg-[#FDFBF7] border border-[#D1C7BD] text-gray-800 focus:outline-none focus:border-[#6B1D2F]">
+                        <option value="">-- Choose a Situation --</option>
+                        <option value="tenant">Unfair Tenant Eviction or Withheld Security Deposit</option>
+                        <option value="workplace">Withheld Salary or Abrupt Unlawful Work Termination</option>
+                        <option value="consumer">Defective Consumer Product and merchant refusal of repair/refund</option>
+                        <option value="police">Stopped, Questioned or Arbitrarily Detained by Police Officers</option>
+                        <option value="domestic">Domestic Abuse or Harassment and Seek Safety Options</option>
+                        <option value="property">Property Boundary Dispute or Neighbour Encroachment</option>
+                        <option value="medical">Medical Negligence or Healthcare Deficiency in Hospital/Doctor</option>
+                        <option value="cyber">Online Financial Fraud or Cyber Crime Victimization</option>
+                        <option value="matrimonial">Matrimonial Dispute, Divorce or Child Custody Rights</option>
+                        <option value="insurance">Insurance Claim Rejection or Unfair Settlement Delay</option>
+                        <option value="rti">RTI Denial or Delayed Government Information Response</option>
+                    </select>
+                </div>
+
+                <div id="rights-output" class="bg-[#F5EFEB] border-l-4 border-[#6B1D2F] p-5 sm:p-7 min-h-[150px]">
+                    <p class="italic text-gray-500">Please choose a legal dispute category to retrieve constitutional directives and immediate action guidelines.</p>
+                </div>
+
+                <!-- Interactive Procedural Pipeline -->
+                <div class="mt-8 pt-8 border-t border-[#D1C7BD]">
+                    <h3 class="text-lg serif-title text-[#0F1E36] mb-4 font-semibold">Interactive Criminal Procedure Roadmap (under BNSS 2023)</h3>
+                    <p class="text-xs text-gray-600 mb-4 italic">Click on any procedural milestone stage below to understand how an investigation progresses from incident to charges under new law directives.</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-xs">
+                        <button onclick="showProcedureStep(1)" class="p-3 bg-[#F5EFEB] hover:bg-[#0F1E36] hover:text-white border border-[#D1C7BD] font-semibold transition">1. Incident & Zero FIR</button>
+                        <button onclick="showProcedureStep(2)" class="p-3 bg-[#F5EFEB] hover:bg-[#0F1E36] hover:text-white border border-[#D1C7BD] font-semibold transition">2. Preliminary Enquiry</button>
+                        <button onclick="showProcedureStep(3)" class="p-3 bg-[#F5EFEB] hover:bg-[#0F1E36] hover:text-white border border-[#D1C7BD] font-semibold transition">3. Investigation & Arrest</button>
+                        <button onclick="showProcedureStep(4)" class="p-3 bg-[#F5EFEB] hover:bg-[#0F1E36] hover:text-white border border-[#D1C7BD] font-semibold transition">4. Charge Sheet filing</button>
+                    </div>
+                    
+                    <div id="procedure-display-box" class="mt-4 p-4 bg-[#FDFBF7] border border-[#D1C7BD] text-xs leading-relaxed min-h-[80px]">
+                        <p class="text-gray-500 italic">Select a milestone stage above to view details.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Police Encounter Flowchart Guide -->
+                <div class="bg-white p-6 border-l-4 border-[#6B1D2F] my-6">
+                    <h3 class="text-xl serif-title font-semibold text-[#0F1E36] mb-4">Interactive Guide: Police Encounter Rights</h3>
+                    <div id="flowchart-container" class="bg-[#F5EFEB] p-4 border border-[#D1C7BD]">
+                        <p id="flowchart-text" class="text-gray-800 font-medium mb-4">Scenario: A police officer stops you on the street. Are you under arrest?</p>
+                        <div id="flowchart-options" class="flex flex-wrap gap-3">
+                            <button onclick="nextFlowStep('arrested')" class="bg-[#6B1D2F] text-white px-4 py-2 hover:bg-opacity-90 transition text-sm font-semibold">Yes, I am told I am under arrest</button>
+                            <button onclick="nextFlowStep('questioning')" class="bg-[#0F1E36] text-white px-4 py-2 hover:bg-opacity-90 transition text-sm font-semibold">No, just questioning / stopped</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: IPC TO BNS 2023 CONVERTER -->
+        <section id="converter" class="app-section hidden bg-white border border-[#D1C7BD] p-6 sm:p-10 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-normal text-[#0F1E36] mb-2">IPC to BNS 2023 Code Converter</h2>
+            <!-- Required Subtitle -->
+            <p class="text-xs sm:text-sm text-gray-600 italic mb-6 border-b border-[#D1C7BD] pb-3">Conversion Tool: Helping you effortlessly map old Indian Penal Code (IPC) sections to the newly enacted Bharatiya Nyaya Sanhita (BNS) 2023.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Search Inputs -->
+                <div class="md:col-span-1 space-y-4 border-r border-[#D1C7BD] pr-0 md:pr-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-[#0F1E36] mb-2">Search by IPC Section Number:</label>
+                        <input type="text" id="converter-search" oninput="runConverterSearch()" placeholder="e.g., 302, 420, 379" class="w-full p-2.5 bg-[#FDFBF7] border border-[#D1C7BD] text-[#2B2B2B] focus:outline-none focus:border-[#6B1D2F]">
+                    </div>
+                    <div class="bg-[#F5EFEB] p-4 border border-[#D1C7BD]">
+                        <h4 class="text-xs font-bold uppercase tracking-wide text-[#6B1D2F] mb-2">Quick Reference Keys</h4>
+                        <ul class="text-xs space-y-1.5 cursor-pointer">
+                            <li onclick="setConverterQuick('302')" class="hover:underline text-[#0F1E36]">• IPC 302 (Murder)</li>
+                            <li onclick="setConverterQuick('420')" class="hover:underline text-[#0F1E36]">• IPC 420 (Cheating)</li>
+                            <li onclick="setConverterQuick('379')" class="hover:underline text-[#0F1E36]">• IPC 379 (Theft)</li>
+                            <li onclick="setConverterQuick('120B')" class="hover:underline text-[#0F1E36]">• IPC 120B (Conspiracy)</li>
+                            <li onclick="setConverterQuick('498A')" class="hover:underline text-[#0F1E36]">• IPC 498A (Cruelty)</li>
+                            <li onclick="setConverterQuick('124A')" class="hover:underline text-[#0F1E36]">• IPC 124A (Sedition)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Live Results -->
+                <div class="md:col-span-2">
+                    <h3 class="text-lg serif-title text-[#0F1E36] mb-4 font-semibold">Matched Statutory Transition Result</h3>
+                    <div id="converter-results" class="space-y-4">
+                        <div class="p-6 bg-[#FDFBF7] border border-[#D1C7BD] text-center italic text-gray-500">
+                            Enter an old Indian Penal Code section or select a quick reference item to get started.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LEGAL AID & HIGH COURT DIRECTORY -->
+        <section id="aid" class="app-section hidden bg-white border border-[#D1C7BD] p-6 sm:p-10 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-normal text-[#0F1E36] mb-6 border-b border-[#D1C7BD] pb-3">Legal Aid Directories</h2>
+
+            <div class="mb-10 p-6 bg-[#F5EFEB] border border-[#D1C7BD] rounded-sm">
+                <h3 class="text-lg serif-title text-[#0F1E36] font-semibold mb-2">Am I Eligible for Free Legal Aid?</h3>
+                <p class="text-xs text-gray-600 mb-4 italic">Diagnostic tool based on Section 12 of the Legal Services Authorities Act, 1987. Find out if the government is legally mandated to provide you free legal counsel.</p>
+                
+                <div id="eligibility-quiz-container" class="bg-[#FDFBF7] p-5 border border-[#D1C7BD] text-sm">
+                    <p class="font-semibold text-[#0F1E36] mb-3" id="quiz-question">Step 1: Do you belong to any of the following categories? (Women, Children, SC/ST Communities, Industrial Workmen, Disabled persons, or victims of mass disasters/trafficking)</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleEligibilityAnswer(true)" class="quiz-option px-4 py-2 bg-white border border-[#D1C7BD] font-semibold text-xs text-[#0F1E36] hover:bg-gray-50 transition">Yes, I fit one or more categories</button>
+                        <button onclick="handleEligibilityAnswer(false)" class="quiz-option px-4 py-2 bg-white border border-[#D1C7BD] font-semibold text-xs text-[#0F1E36] hover:bg-gray-50 transition">No, none of these apply to me</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Local Gurugram Services -->
+                <div class="lg:col-span-1 space-y-6">
+                    <h3 class="text-xl serif-title text-[#6B1D2F] border-b border-[#D1C7BD] pb-1 font-semibold">Local Aid (Gurugram)</h3>
+                    
+                    <div class="bg-[#FDFBF7] p-5 border border-[#D1C7BD] space-y-3">
+                        <h4 class="font-bold text-[#0F1E36]">DLSA Gurugram</h4>
+                        <p class="text-xs text-gray-600">District Legal Services Authority offers free consultations, panel representation & mediation to low-income seekers.</p>
+                        <p class="text-xs"><strong>Address:</strong> ADR Centre, District Court, Sector 15, Gurugram, HR</p>
+                        <p class="text-xs"><strong>Contact:</strong> 0124-2221501</p>
+                    </div>
+
+                    <div class="bg-[#FDFBF7] p-5 border border-[#D1C7BD] space-y-3">
+                        <h4 class="font-bold text-[#0F1E36]">HSLSA (Panchkula Headquarters)</h4>
+                        <p class="text-xs text-gray-600">State Legal Services coordinating panels across all Haryana districts.</p>
+                        <p class="text-xs"><strong>Contact:</strong> 0172-2562309</p>
+                    </div>
+                </div>
+
+                <!-- All India High Court Search -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="text-xl serif-title text-[#0F1E36] border-b border-[#D1C7BD] pb-1 font-semibold">All India High Courts Directory</h3>
+                    <p class="text-xs text-gray-600 italic">Select a state or Union Territory below to fetch the specific High Court details, telephone, and online registry portal links.</p>
+
+                    <div>
+                        <label for="court-select" class="block text-xs font-bold uppercase tracking-wider mb-2 text-[#0F1E36]">Select State / High Court Jurisdiction:</label>
+                        <select id="court-select" onchange="updateCourtDirectory()" class="w-full p-3 bg-[#FDFBF7] border border-[#D1C7BD] text-gray-800 focus:outline-none">
+                            <option value="">-- Choose High Court Jurisdiction --</option>
+                            <option value="delhi">Delhi High Court</option>
+                            <option value="bombay">Bombay High Court (Maharashtra & Goa)</option>
+                            <option value="calcutta">Calcutta High Court (West Bengal & Andaman)</option>
+                            <option value="madras">Madras High Court (Tamil Nadu & Puducherry)</option>
+                            <option value="karnataka">Karnataka High Court</option>
+                            <option value="allahabad">Allahabad High Court (Uttar Pradesh)</option>
+                            <option value="punjab">Punjab &amp; Haryana High Court (Haryana, Punjab, Chandigarh)</option>
+                            <option value="gujarat">Gujarat High Court</option>
+                            <option value="patna">Patna High Court (Bihar)</option>
+                            <option value="rajasthan">Rajasthan High Court</option>
+                            <option value="kerala">Kerala High Court</option>
+                            <option value="telangana">Telangana High Court</option>
+                            <option value="andhra">Andhra Pradesh High Court</option>
+                            <option value="madhya">Madhya Pradesh High Court</option>
+                            <option value="chhattisgarh">Chhattisgarh High Court</option>
+                            <option value="jharkhand">Jharkhand High Court</option>
+                            <option value="uttarakhand">Uttarakhand High Court</option>
+                            <option value="himachalpradesh">Himachal Pradesh High Court</option>
+                            <option value="orissa">Orissa High Court (Odisha)</option>
+                            <option value="jammukashmir">J&amp;K and Ladakh High Court</option>
+                            <option value="gauhati">Gauhati High Court (Assam, Nagaland, Mizoram, Arunachal Pradesh)</option>
+                            <option value="meghalaya">Meghalaya High Court</option>
+                            <option value="manipur">Manipur High Court</option>
+                            <option value="tripura">Tripura High Court</option>
+                            <option value="sikkim">Sikkim High Court</option>
+                        </select>
+                    </div>
+
+                    <div id="court-display" class="bg-[#FDFBF7] border border-[#D1C7BD] p-6 min-h-[160px]">
+                        <p class="text-gray-500 italic text-center py-6">Select a High Court above to load official directories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PRINT-READY LEGAL TEMPLATES -->
+        <section id="templates" class="app-section hidden bg-white border border-[#D1C7BD] p-6 sm:p-10 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-normal text-[#0F1E36] mb-4 border-b border-[#D1C7BD] pb-3 no-print">Print-Ready Document Canvas</h2>
+            <p class="text-sm italic mb-6 text-gray-600 no-print">Choose a standard draft framework. Type your details into the input boxes below to instantly build and preview your legal document, then click "Copy Text" or choose "Print Document."</p>
+
+            <div class="no-print space-y-4 mb-6">
+                <label for="template-select" class="block font-semibold text-[#0F1E36]">Select Template Framework:</label>
+                <select id="template-select" onchange="updateTemplateSelection()" class="w-full p-3 bg-[#FDFBF7] border border-[#D1C7BD] focus:outline-none">
+                    <option value="">-- Choose a Document Draft --</option>
+                    <option value="tenant">Legal Notice to Landlord: Return of Withheld Security Deposit</option>
+                    <option value="salary">Legal Notice to Employer: Pending/Unpaid Remuneration Recovery</option>
+                    <option value="sho">Formal Complaint Draft: To Station House Officer (SHO) for FIR Registration</option>
+                    <option value="rti">General Application Draft: Right to Information (RTI) Act Request</option>
+                    <option value="intern">Cover Letter Draft: Professional Legal Intern Application</option>
+                    <option value="consumer">Consumer Forum Complaint: Defective Product or Deficient Service</option>
+                    <option value="loan">Demand Notice: Recovery of Loan / Borrowed Money Default</option>
+                    <option value="cyber">Cyber Crime Complaint: Online Financial Fraud to Police Station</option>
+                    <option value="eviction">Eviction Notice: Owner's Legal Notice to Tenant to Vacate</option>
+                    <option value="maintenance">Application for Interim Maintenance in Family Court</option>
+                    <option value="anticipatory">Application Letter to Advocate: Anticipatory Bail Request</option>
+                </select>
+            </div>
+
+            <!-- Double-Column Editor Area -->
+            <div id="template-display" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Interactive Parameter Inputs -->
+                <div class="md:col-span-1 bg-[#F5EFEB] p-4 border border-[#D1C7BD] no-print h-fit space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-[#6B1D2F] border-b border-[#D1C7BD] pb-2">Draft Personalization</h3>
+                    <div id="auto-fields-container" class="space-y-3">
+                        <!-- Instantiated Dynamically based on current template parameters -->
+                    </div>
+                </div>
+
+                <!-- Printable Editor Canvas -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex justify-between items-center no-print">
+                        <span class="text-xs uppercase tracking-widest text-[#6B1D2F] font-bold">Interactive Canvas (Live Preview)</span>
+                        <div class="space-x-2">
+                            <button onclick="copyDocumentText()" class="px-3 py-1 bg-[#0F1E36] text-[#FDFBF7] text-xs font-semibold hover:bg-[#6B1D2F] transition duration-200">Copy Text</button>
+                            <button onclick="printDocumentCanvas()" class="px-3 py-1 bg-[#6B1D2F] text-[#FDFBF7] text-xs font-semibold hover:bg-red-800 transition duration-200">Print / PDF Document</button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-[#FDFBF7] border border-[#D1C7BD] shadow-inner">
+                        <!-- Editable Document Body -->
+                        <pre id="template-text" contenteditable="true" class="font-mono text-xs sm:text-sm text-gray-800 focus:outline-none whitespace-pre-wrap leading-relaxed outline-none min-h-[300px]"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: INTERACTIVE LEGAL GLOSSARY -->
+        <section id="glossary" class="app-section hidden bg-white border border-[#D1C7BD] p-6 sm:p-10 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-normal text-[#0F1E36] mb-6 border-b border-[#D1C7BD] pb-3">Statutory &amp; Constitutional Glossary</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Search & Glossary list -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div>
+                        <label for="glossary-search" class="block font-semibold mb-2 text-[#0F1E36]">Search Constitutional or Criminal Act Provisions:</label>
+                        <input type="text" id="glossary-search" onkeyup="filterGlossary()" placeholder="Type terms to search (e.g., Article 21, Cheating, Writ, Arrest)..." class="w-full p-3 bg-[#FDFBF7] border border-[#D1C7BD] focus:outline-none focus:border-[#6B1D2F]">
+                    </div>
+
+                    <!-- Categories Toggles -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button onclick="filterGlossaryCategory('all')" id="btn-cat-all" class="px-3 py-1 text-xs bg-[#0F1E36] text-[#FDFBF7] font-semibold">Show All</button>
+                        <button onclick="filterGlossaryCategory('const')" id="btn-cat-const" class="px-3 py-1 text-xs bg-[#F5EFEB] text-[#0F1E36] hover:bg-[#0F1E36] hover:text-[#FDFBF7] font-semibold transition duration-200">Constitution</button>
+                        <button onclick="filterGlossaryCategory('bns')" id="btn-cat-bns" class="px-3 py-1 text-xs bg-[#F5EFEB] text-[#0F1E36] hover:bg-[#0F1E36] hover:text-[#FDFBF7] font-semibold transition duration-200">BNS 2023</button>
+                        <button onclick="filterGlossaryCategory('bnss')" id="btn-cat-bnss" class="px-3 py-1 text-xs bg-[#F5EFEB] text-[#0F1E36] hover:bg-[#0F1E36] hover:text-[#FDFBF7] font-semibold transition duration-200">BNSS 2023</button>
+                        <button onclick="filterGlossaryCategory('bsa')" id="btn-cat-bsa" class="px-3 py-1 text-xs bg-[#F5EFEB] text-[#0F1E36] hover:bg-[#0F1E36] hover:text-[#FDFBF7] font-semibold transition duration-200">BSA 2023</button>
+                        <button onclick="filterGlossaryCategory('common')" id="btn-cat-common" class="px-3 py-1 text-xs bg-[#F5EFEB] text-[#0F1E36] hover:bg-[#0F1E36] hover:text-[#FDFBF7] font-semibold transition duration-200">General Civil</button>
+                    </div>
+
+                    <div id="glossary-wrapper" class="space-y-6 divide-y divide-[#D1C7BD] max-h-[500px] overflow-y-auto pr-2">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Mentorship Study Card Deck Column -->
+                <div class="lg:col-span-1 space-y-4 bg-[#FDFBF7] p-4 border border-[#D1C7BD] h-fit">
+                    <h3 class="text-md serif-title text-[#6B1D2F] border-b border-[#D1C7BD] pb-2 font-semibold">Academic Mentorship Flashcards</h3>
+                    <p class="text-xs text-gray-600 italic leading-relaxed">Revision Tool: Test your knowledge of statutory transitions from old IPC sections to BNS 2023. Click card to flip and reveal the answers!</p>
+                    
+                    <div id="flashcard-deck" class="flip-card w-full">
+                        <div class="flip-card-inner" onclick="toggleCardFlip()">
+                            <div class="flip-card-front">
+                                <span class="text-xs uppercase tracking-wider text-gray-500 mb-1">Old Statute</span>
+                                <h4 class="text-xl font-bold" id="card-front-title">IPC 302</h4>
+                                <p class="text-xs mt-2 italic">(Murder charges)</p>
+                                <span class="text-[10px] text-[#6B1D2F] mt-4 uppercase tracking-widest font-bold">Click to Reveal New Law</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <span class="text-xs uppercase tracking-wider text-[#D1C7BD] mb-1">New Statute</span>
+                                <h4 class="text-xl font-bold" id="card-back-title">BNS Section 103(1)</h4>
+                                <p class="text-xs mt-2 italic" id="card-back-desc">Punishment for murder transition</p>
+                                <span class="text-[10px] text-[#F5EFEB] mt-4 uppercase tracking-widest font-bold">Click to Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-2">
+                        <button onclick="prevFlashcard()" class="px-3 py-1 bg-[#0F1E36] text-[#FDFBF7] text-xs font-semibold hover:bg-[#6B1D2F]">← Previous</button>
+                        <span id="flashcard-counter" class="text-xs font-semibold text-gray-600">1 / 5</span>
+                        <button onclick="nextFlashcard()" class="px-3 py-1 bg-[#0F1E36] text-[#FDFBF7] text-xs font-semibold hover:bg-[#6B1D2F]">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ABOUT ME -->
+        <section id="about" class="app-section hidden bg-white border border-[#D1C7BD] p-6 sm:p-10 shadow-sm">
+            <h2 class="text-2xl sm:text-3xl font-normal text-[#0F1E36] mb-6 border-b border-[#D1C7BD] pb-3 text-center">About Legal Nexus Creator</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Clean Minimalist Header -->
+                <div class="text-center py-4 border-b border-[#D1C7BD]">
+                    <h3 class="text-2xl serif-title text-[#6B1D2F] font-semibold">Tanaya Yadav</h3>
+                    <p class="text-sm uppercase tracking-widest text-[#0F1E36] mt-1">Law Student &amp; Academic Mentor</p>
+                </div>
+
+                <div class="space-y-4 text-justify leading-relaxed">
+                    <p>
+                        Welcome to <strong>Legal Nexus</strong>. As a hardworking, compassionate, and team-carrying leader, I find my drive in dismantling the complex language of Indian statutes and making them accessible to ordinary citizens. Law is often treated as an exclusive language of lawyers, but its ultimate role is to serve as a resource for everybody.
+                    </p>
+                    <p>
+                        Being an empathetic and confident communicator, my dedication to building this system is fueled by a desire to ensure that people can find resources effortlessly in times of distress. Whether you are a completely new legal seeker searching for local help options, or a fellow law student needing clear mappings, this directory exists to support you.
+                    </p>
+                    <p>
+                        As a dedicated learner with interests spread across a kaleidoscope of academic fields, I find great fulfillment in academic mentorship and watching others succeed. <strong>Legal Nexus is built with a long-term mindset. It remains actively open to future statutory additions, more directory inclusions, and any helpful resources that can help navigate Indian laws with complete clarity.</strong>
+                    </p>
+                </div>
+
+                <!-- Structured Bio Points -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 pt-6 border-t border-[#D1C7BD]">
+                    <div class="p-4 bg-[#F5EFEB] border border-[#D1C7BD]">
+                        <h4 class="font-semibold text-sm uppercase tracking-wider text-[#0F1E36] mb-1">Our Core Objective</h4>
+                        <p class="text-xs text-gray-700">Providing direct, non-technical breakdowns of primary laws to reduce informational disparity.</p>
+                    </div>
+                    <div class="p-4 bg-[#F5EFEB] border border-[#D1C7BD]">
+                        <h4 class="font-semibold text-sm uppercase tracking-wider text-[#0F1E36] mb-1">Peer &amp; Public Mentorship</h4>
+                        <p class="text-xs text-gray-700">Dedicated to facilitating interactive reference layouts for fellow young law practitioners.</p>
+                    </div>
+                </div>
+
+                <!-- Legal Intern & Mentor Contributor Hub -->
+                <div class="bg-white p-6 border-t-4 border-[#6B1D2F] my-6">
+                    <h3 class="text-xl serif-title font-semibold text-[#0F1E36] mb-2">📚 Legal Intern &amp; Mentor Contributor Hub</h3>
+                    <p class="text-sm text-gray-600 mb-4">Are you a law student? Help expand our legal directory by submitting a simplified legal summary.</p>
+
+                    <form id="contribForm" onsubmit="handleContribution(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="contribName" placeholder="Your Name / Institution" required class="p-2 border border-[#D1C7BD] w-full">
+                            <input type="text" id="contribTopic" placeholder="Topic / Section (e.g., Article 21, Sec 302)" required class="p-2 border border-[#D1C7BD] w-full">
+                        </div>
+                        <textarea id="contribText" rows="3" placeholder="Write your simplified legal summary here (Keep it clear and accessible)" required class="p-2 border border-[#D1C7BD] w-full"></textarea>
+                        <button type="submit" class="bg-[#6B1D2F] text-white px-6 py-2 hover:bg-opacity-90 transition font-semibold">Submit for Review</button>
+                    </form>
+
+                    <div id="submissionSuccess" class="hidden mt-3 p-3 bg-green-100 text-green-800 text-sm">
+                        Thank you! Your contribution has been queued for peer/academic mentor review before going live.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- IN-APP TOAST NOTIFICATION CONTAINER (Replacing ugly alert window pop-ups) -->
+    <div id="toast" class="no-print fixed bottom-6 right-6 px-5 py-3 bg-[#0F1E36] text-[#FDFBF7] border border-[#D1C7BD] shadow-lg opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2 z-50 text-sm tracking-wide">
+        Text copied to clipboard!
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="no-print bg-[#0F1E36] text-[#FDFBF7] py-8 border-t-2 border-[#6B1D2F]">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-4">
+            <p class="tracking-wide text-[#F5EFEB]">Legal Nexus &copy; 2026. Designed with precision by Tanaya Yadav.</p>
+            <div class="text-[#D1C7BD]/80 space-y-2 max-w-2xl mx-auto border-t border-[#D1C7BD]/20 pt-4 leading-relaxed">
+                <p><strong>General Public Disclaimer:</strong> The legal information, procedural converter tables, and template documents presented on Legal Nexus are synthesized strictly for educational, informational, and academic reference. They do not represent professional legal advice, nor do they establish an attorney-client relationship. If facing critical criminal, property, or civil litigations, please seek standard consultation with an advocate or consult the legal service commissions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT: Full App State & Operations -->
+    <script>
+        // App State
+        let currentTab = 'explainer';
+        let glossaryActiveCategory = 'all';
+        let eligibilityStep = 1;
+        let isEligible = false;
+
+        function handleEligibilityAnswer(answer) {
+            const container = document.getElementById('eligibility-quiz-container');
+            if (eligibilityStep === 1) {
+                if (answer === true) {
+                    isEligible = true;
+                    showEligibilityResult(true, "Category Qualified: Under Section 12 of the LSA Act 1987, all women, children, members of SC/ST groups, and disabled individuals are universally entitled to free legal aid, regardless of income!");
+                } else {
+                    eligibilityStep = 2;
+                    container.innerHTML = `
+                        <p class="font-semibold text-[#0F1E36] mb-3">Step 2: Select your state to view the applicable annual income threshold for free legal aid eligibility:</p>
+                        <div class="mb-3">
+                            <select id="state-income-select" onchange="updateIncomeThreshold()" class="w-full p-2.5 bg-[#FDFBF7] border border-[#D1C7BD] text-gray-800 focus:outline-none focus:border-[#6B1D2F] text-sm">
+                                <option value="">-- Select Your State / UT --</option>
+                                <option value="andhra">Andhra Pradesh — ₹3,00,000</option>
+                                <option value="arunachal">Arunachal Pradesh — ₹1,00,000</option>
+                                <option value="assam">Assam — ₹1,00,000</option>
+                                <option value="bihar">Bihar — ₹1,00,000</option>
+                                <option value="chhattisgarh">Chhattisgarh — ₹1,00,000</option>
+                                <option value="goa">Goa — ₹3,00,000</option>
+                                <option value="gujarat">Gujarat — ₹3,00,000</option>
+                                <option value="haryana">Haryana — ₹3,00,000</option>
+                                <option value="himachalpradesh">Himachal Pradesh — ₹3,00,000</option>
+                                <option value="jharkhand">Jharkhand — ₹1,00,000</option>
+                                <option value="karnataka">Karnataka — ₹3,00,000</option>
+                                <option value="kerala">Kerala — ₹3,00,000</option>
+                                <option value="madhyapradesh">Madhya Pradesh — ₹3,00,000</option>
+                                <option value="maharashtra">Maharashtra — ₹3,00,000</option>
+                                <option value="manipur">Manipur — ₹1,00,000</option>
+                                <option value="meghalaya">Meghalaya — ₹1,00,000</option>
+                                <option value="mizoram">Mizoram — ₹1,00,000</option>
+                                <option value="nagaland">Nagaland — ₹1,00,000</option>
+                                <option value="odisha">Odisha — ₹3,00,000</option>
+                                <option value="punjab">Punjab — ₹3,00,000</option>
+                                <option value="rajasthan">Rajasthan — ₹3,00,000</option>
+                                <option value="sikkim">Sikkim — ₹3,00,000</option>
+                                <option value="tamilnadu">Tamil Nadu — ₹3,00,000</option>
+                                <option value="telangana">Telangana — ₹3,00,000</option>
+                                <option value="tripura">Tripura — ₹1,00,000</option>
+                                <option value="uttarpradesh">Uttar Pradesh — ₹1,00,000</option>
+                                <option value="uttarakhand">Uttarakhand — ₹3,00,000</option>
+                                <option value="westbengal">West Bengal — ₹3,00,000</option>
+                                <option value="delhi">Delhi — ₹1,00,000</option>
+                                <option value="jammukashmir">Jammu & Kashmir — ₹3,00,000</option>
+                                <option value="ladakh">Ladakh (UT) — ₹3,00,000</option>
+                                <option value="chandigarh">Chandigarh (UT) — ₹3,00,000</option>
+                                <option value="puducherry">Puducherry — ₹3,00,000</option>
+                                <option value="andamannicobar">Andaman & Nicobar Islands — ₹1,00,000</option>
+                                <option value="lakshadweep">Lakshadweep — ₹1,00,000</option>
+                                <option value="dadra">Dadra & Nagar Haveli and Daman & Diu — ₹3,00,000</option>
+                            </select>
+                        </div>
+                        <div id="income-threshold-info" class="text-xs text-gray-500 italic mb-3">Select your state above to see the income threshold.</div>
+                        <div class="flex gap-3 mt-3">
+                            <button onclick="handleIncomeYes()" class="quiz-option px-4 py-2 bg-white border border-[#D1C7BD] font-semibold text-xs text-[#0F1E36] hover:bg-gray-50 transition">Yes, my income is within the limit</button>
+                            <button onclick="handleIncomeNo()" class="quiz-option px-4 py-2 bg-white border border-[#D1C7BD] font-semibold text-xs text-[#0F1E36] hover:bg-gray-50 transition">No, it exceeds the limit</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        const stateIncomeThresholds = {
+            andhra: 300000, arunachal: 100000, assam: 100000, bihar: 100000, chhattisgarh: 100000,
+            goa: 300000, gujarat: 300000, haryana: 300000, himachalpradesh: 300000, jharkhand: 100000,
+            karnataka: 300000, kerala: 300000, madhyapradesh: 300000, maharashtra: 300000, manipur: 100000,
+            meghalaya: 100000, mizoram: 100000, nagaland: 100000, odisha: 300000, punjab: 300000,
+            rajasthan: 300000, sikkim: 300000, tamilnadu: 300000, telangana: 300000, tripura: 100000,
+            uttarpradesh: 100000, uttarakhand: 300000, westbengal: 300000, delhi: 100000,
+            jammukashmir: 300000, ladakh: 300000, chandigarh: 300000, puducherry: 300000,
+            andamannicobar: 100000, lakshadweep: 100000, dadra: 300000
+        };
+
+        function updateIncomeThreshold() {
+            const sel = document.getElementById('state-income-select');
+            const info = document.getElementById('income-threshold-info');
+            const stateKey = sel.value;
+            if (stateKey && stateIncomeThresholds[stateKey]) {
+                const limit = stateIncomeThresholds[stateKey].toLocaleString('en-IN');
+                info.innerHTML = `<span class="text-[#0F1E36] font-semibold not-italic">Annual income limit for free legal aid in your state: ₹${limit} per annum.</span> Is your annual household income below this threshold?`;
+                info.classList.remove('text-gray-500', 'italic');
+            } else {
+                info.textContent = 'Select your state above to see the income threshold.';
+                info.classList.add('text-gray-500', 'italic');
+            }
+        }
+
+        function handleIncomeYes() {
+            const sel = document.getElementById('state-income-select');
+            if (!sel || !sel.value) {
+                document.getElementById('income-threshold-info').textContent = 'Please select your state first.';
+                return;
+            }
+            showEligibilityResult(true, "Income Qualified: Your annual household income falls below the statutory threshold for your state, making you fully eligible for free Legal Aid representation!");
+        }
+
+        function handleIncomeNo() {
+            showEligibilityResult(false, "Based on these parameters, you may not qualify for standard state-funded legal aid under general income schemes. However, you can still seek guidance at your district's DLSA helpdesk for highly localized mediation assistance.");
+        }
+
+        function showEligibilityResult(qualified, explanation) {
+            const container = document.getElementById('eligibility-quiz-container');
+            if (qualified) {
+                container.innerHTML = `
+                    <div class="p-4 bg-green-50 border border-green-200 text-green-900 rounded-sm">
+                        <h4 class="font-bold text-sm mb-1">✓ Likely Eligible for Free Legal Aid</h4>
+                        <p class="text-xs mb-3 leading-relaxed">${explanation}</p>
+                        <p class="text-xs"><strong>What to do next:</strong> Visit the District Legal Services Authority (DLSA) Gurugram center at Sector 15 Court Complex with ID proof and income/category affidavits to submit your application.</p>
+                        <button onclick="resetEligibilityQuiz()" class="mt-3 px-3 py-1 bg-[#0F1E36] text-white text-[10px] font-semibold uppercase tracking-wider">Test Again</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="p-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-sm">
+                        <h4 class="font-bold text-sm mb-1">⚠ General Aid Scheme Unlikely</h4>
+                        <p class="text-xs mb-3 leading-relaxed">${explanation}</p>
+                        <button onclick="resetEligibilityQuiz()" class="mt-3 px-3 py-1 bg-[#0F1E36] text-white text-[10px] font-semibold uppercase tracking-wider">Test Again</button>
+                    </div>
+                `;
+            }
+        }
+
+        function resetEligibilityQuiz() {
+            eligibilityStep = 1;
+            isEligible = false;
+            const container = document.getElementById('eligibility-quiz-container');
+            container.innerHTML = `
+                <p class="font-semibold text-[#0F1E36] mb-3" id="quiz-question">Step 1: Do you belong to any of the following categories? (Women, Children, SC/ST Communities, Industrial Workmen, Disabled persons, or victims of mass disasters/trafficking)</p>
+                <div class="flex gap-3">
+                    <button onclick="handleEligibilityAnswer(true)" class="quiz-option px-4 py-2 bg-white border border-[#D1C7BD] font-semibold text-xs text-[#0F1E36] hover:bg-gray-50 transition">Yes, I fit one or more categories</button>
+                    <button onclick="handleEligibilityAnswer(false)" class="quiz-option px-4 py-2 bg-white border border-[#D1C7BD] font-semibold text-xs text-[#0F1E36] hover:bg-gray-50 transition">No, none of these apply to me</button>
+                </div>
+            `;
+        }
+
+        // 1. SCENARIO RIGHTS EXPLAINER DATABASE
+        const scenarioDatabase = {
+            tenant: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Tenancy Rights & Eviction Guardrails</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> Under the Haryana Urban (Control of Rent and Eviction) Act, a landlord is structurally restricted from arbitrary, sudden eviction of a tenant. A mandatory written notice (commonly 30 days) outlining legal grounds (e.g., severe non-payment or structural modifications) must be presented beforehand.</p>
+                <p class="mb-3"><strong>Security Deposit Hold:</strong> The landlord cannot arbitrarily withhold a security deposit upon the tenant safely vacating without verifiable damages. If withheld, this constitutes a civil breach of the rental trust.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Collate and securely store your original signed Rent Agreement, lease receipts, and inventory records.</li>
+                    <li>If the landlord forcibly cuts utilities (electricity/water), file a complaint with the Rent Controller under the Haryana Rent Control framework.</li>
+                    <li>Generate a legal warning draft inside the <strong>Legal Templates</strong> tab of this portal to demand your security deposit refund within 15 days.</li>
+                </ul>
+            `,
+            workplace: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Workplace Wages & Termination Rights</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> The Payment of Wages Act, 1936 mandates that salaries must be dispersed regularly without unauthorized deductions. For arbitrary, sudden firing without cause, the Industrial Disputes Act and local Shops & Establishments frameworks require the employer to give at least 1 month of notice or equivalent compensation.</p>
+                <p class="mb-3"><strong>Withholding Salary:</strong> Retention of earned salary by an employer after resignation or termination constitutes a criminal breach of trust and labor violations.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Maintain a detailed paper and backup log of your appointment letter, monthly payslips, official emails, and exit evaluations.</li>
+                    <li>Send a formal legal demand letter to the administrative head office of the employer.</li>
+                    <li>If ignored, lodge a labor grievance through the Samadhan Portal of the Labor Department or consult the local Labor Commissioner office in Sector 34, Gurugram.</li>
+                </ul>
+            `,
+            consumer: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Defective Goods & Consumer Redressal</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> The Consumer Protection Act, 2019 protects purchasers from defective goods or unfair practices. You have statutory legal rights to have products repaired, replaced, or completely refunded if they do not perform as explicitly advertised.</p>
+                <p class="mb-3"><strong>No Refund Disclaimers:</strong> Absolute "No Refund/No Exchange" notices are structurally non-binding when goods are defective or deficient.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Preserve tax invoices, warranties, warranty card stampings, and written correspondence with merchant support teams.</li>
+                    <li>File an immediate free official consumer complaint through the National Consumer Helpline (NCH) portal (or call 1915).</li>
+                    <li>For unresolved disputes, initiate file representations at the District Consumer Disputes Redressal Commission located near Sector 15, Gurugram.</li>
+                </ul>
+            `,
+            police: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Interactions with Police Authorities</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> Under Article 22 of the Constitution of India and Section 35 of the newly enacted Bharatiya Nagarik Suraksha Sanhita (BNSS) 2023, you hold absolute rights to be informed of the clear grounds of arrest and consult with a lawyer of your choosing.</p>
+                
+                <div class="my-4 p-4 bg-amber-50 border border-amber-200 text-xs text-amber-900 rounded-sm">
+                    <h5 class="font-bold uppercase tracking-wider mb-2">👮 Citizen Traffic Stop Quick-Rights Checklist:</h5>
+                    <div class="space-y-1">
+                        <label class="flex items-start gap-2 cursor-pointer font-normal text-amber-950">
+                            <input type="checkbox" class="mt-0.5"> Ensure the officer is wearing a clean uniform with visible name tags/buckle numbers.
+                        </label>
+                        <label class="flex items-start gap-2 cursor-pointer font-normal text-amber-950">
+                            <input type="checkbox" class="mt-0.5"> Demand the official Challan document. Never hand cash over without a systemic receipt.
+                        </label>
+                        <label class="flex items-start gap-2 cursor-pointer font-normal text-amber-950">
+                            <input type="checkbox" class="mt-0.5"> Remember: A female driver cannot be searched after sunset except under a Magistrate's express order.
+                        </label>
+                    </div>
+                </div>
+
+                <p class="mb-3"><strong>Detention Rules:</strong> No person can be detained for more than 24 hours without being presented before a judicial magistrate. Women can only be searched by female officers and cannot be arrested after sunset or before sunrise except in extraordinary situations under judicial permission.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Remain extremely calm. Politely request the officer for the formal grounds of questioning or arrest.</li>
+                    <li>Request to call a trusted relative and your legal representative.</li>
+                    <li>If stopped, you cannot be subjected to physical violence. You have the right to request a medical examination if any apprehension of assault arises.</li>
+                </ul>
+            `,
+            domestic: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Domestic Violence & Personal Safety</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> The Protection of Women from Domestic Violence Act, 2005 (PWDVA) guarantees emergency protection, shared household residence, and monthly monetary relief to female survivors experiencing physical, emotional, verbal, or financial abuse in a household.</p>
+                <p class="mb-3"><strong>Maintenance Rights:</strong> Survivors are legally entitled to receive monetary support for children under the DV Act or Section 144 of the BNSS 2023.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Contact the immediate All India Women's Helpline number (1091) or the National Commission for Women helpline (7827170170).</li>
+                    <li>Get in touch with local Protection Officers appointed under the DV Act in Gurugram to file a Domestic Incident Report (DIR).</li>
+                    <li>Seek free shelter options, counseling, or medical care through government legal service panels or local Haryana NGOs.</li>
+                </ul>
+            `,
+            property: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Property Boundary Dispute & Neighbour Encroachment</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> Under the Transfer of Property Act, 1882 and applicable State Revenue Land Laws (like the Haryana Land Revenue Act), every property owner holds an absolute right to enjoy exclusive possession within their registered boundary limits. Any unauthorized encroachment — construction of walls, drainage pipelines, or structures onto your registered plot — constitutes civil trespass and can be remedied through injunction proceedings in Civil Court. Municipal bylaws also prescribe mandatory setback distances that unlawful constructions violate.</p>
+                <p class="mb-3"><strong>Title Document Priority:</strong> The registered Sale Deed, Khasra/Khatoni (Revenue Records), and mutation entries (Dakhil-Kharij) are the primary instruments defining your boundary. A boundary dispute can also be resolved by applying for a Survey by the Revenue Department (Patwari/Tehsildar).</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Procure your registered Sale Deed, Fard (Khasra/Khatoni), and mutation records from the local Tehsil or Revenue Office to confirm your precise boundary measurements.</li>
+                    <li>Apply to the local Municipal Corporation or Town & Country Planning Department to report illegal construction violating setback rules — they can issue a demolition notice.</li>
+                    <li>File a civil suit for mandatory injunction and recovery of possession in the appropriate Civil Court. An Ad-Interim Stay can be sought immediately to stop ongoing encroachment.</li>
+                    <li>Request an official boundary demarcation survey from the Revenue Patwari/Tehsildar for an authoritative record of your plot boundaries.</li>
+                </ul>
+            `,
+            medical: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Medical Negligence & Healthcare Service Deficiency</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> The Consumer Protection Act, 2019 categorically includes medical services within its definition of "services." A patient who suffers harm due to a doctor's failure to exercise reasonable professional care, incorrect diagnosis, improper surgical procedure, or hospital negligence has legal remedies for monetary compensation through Consumer Forums without needing to prove criminal intent. The apex ruling in V.P. Shantha vs. Indian Medical Association (1995) firmly established doctors and hospitals as service providers under consumer law.</p>
+                <p class="mb-3"><strong>National Medical Commission Standards:</strong> The National Medical Commission (NMC), which replaced the old Medical Council of India, prescribes conduct standards for registered practitioners. A complaint of professional negligence can be filed with the State Medical Council for disciplinary action — including suspension or cancellation of the medical license — independent of any consumer forum or criminal proceedings.</p>
+                <p class="mb-3"><strong>Criminal Angle:</strong> Where extreme gross negligence directly causes a patient's death, a complaint under BNS Section 106 (formerly IPC 304A — Death by Negligence) can be registered with the police, especially in cases involving unqualified practitioners or intoxicated medical staff.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Immediately preserve and photocopy ALL medical records: prescriptions, diagnostic lab reports, operation theatre notes, discharge summaries, nursing charts, and all hospital bills as primary evidence.</li>
+                    <li>File a formal consumer complaint at the District Consumer Disputes Redressal Commission (DCDRC) citing "deficiency in service" and claim compensation for physical harm, mental distress, and financial losses.</li>
+                    <li>File a complaint with the Haryana State Medical Council against the concerned doctor for violation of professional conduct norms.</li>
+                    <li>If the negligence was criminal in nature and resulted in death, file an FIR at the local police station under BNS Section 106.</li>
+                </ul>
+            `,
+            cyber: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Online Financial Fraud & Cyber Crime Victimization</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> Cyber frauds — UPI scams, phishing calls, fake loan apps, OTP theft, and online impersonation — are cognizable offences under the Information Technology Act, 2000 (Sections 66C, 66D) and BNS 2023 Section 318 (Cheating). Investigation powers rest with designated Cyber Crime Cells at each district police station. The Bharatiya Sakshya Adhiniyam (BSA) 2023 now grants full admissibility to digital evidence such as call recordings, transaction logs, and chat screenshots in court proceedings.</p>
+                <p class="mb-3"><strong>Critical Timing:</strong> Time is the single most important factor in financial fraud cases. Filing a complaint within the first few hours of the fraud significantly improves the chances of the Cyber Crime Cell coordinating with banks to freeze the beneficiary account and reverse the fraudulent transaction before the money is layered further into the financial system.</p>
+                <p class="mb-3"><strong>National Cyber Crime Portal:</strong> The Ministry of Home Affairs operates the National Cyber Crime Reporting Portal (cybercrime.gov.in) and a dedicated helpline number 1930 specifically for financial cyber frauds. Complaints registered here are automatically forwarded to the relevant state police Cyber Cell for investigation.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Immediately call the National Cyber Crime Helpline at <strong>1930</strong> or report at cybercrime.gov.in — within the first 24 hours is critical for fund recovery.</li>
+                    <li>Preserve all digital evidence: screenshots of UPI transactions with UTR numbers, suspicious SMS/call details, fraudulent emails, and bank transaction statements.</li>
+                    <li>File a formal FIR at the Cyber Crime Cell of Gurugram Police, citing IT Act Sections 66C/66D and BNS Section 318, attaching all digital evidence and bank records.</li>
+                    <li>Contact your bank immediately to report the fraud and request an account hold or transaction reversal through their dedicated fraud helpline.</li>
+                </ul>
+            `,
+            matrimonial: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Matrimonial Dispute, Divorce & Child Custody Rights</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> Marriage, divorce, maintenance, and child custody are governed by personal laws in India based on religion — the Hindu Marriage Act 1955, Muslim Personal Law (Shariat) Application Act 1937, Indian Christian Marriage Act 1872, or the secular Special Marriage Act 1954. The Family Courts Act, 1984 established dedicated Family Courts in each district to resolve matrimonial matters through counselling and conciliation before adversarial litigation, keeping proceedings confidential and humane.</p>
+                <p class="mb-3"><strong>Maintenance and Alimony:</strong> Both spouses and children are entitled to interim and permanent maintenance under Section 144 of the BNSS 2023 (formerly CrPC 125), the Hindu Adoption and Maintenance Act 1956, or the PWDVA 2005. Courts can grant urgent interim maintenance (usually within 60 days) while the main petition is being heard. Non-payment of court-ordered maintenance is punishable with imprisonment.</p>
+                <p class="mb-3"><strong>Child Custody Principles:</strong> Indian courts determine custody based on the "best interest of the child" principle, considering the child's age, educational needs, emotional bonding, and parental fitness. Mutual agreements on custody and visitation rights can be incorporated into the divorce decree.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>Explore mediation through the Family Court's attached Mediation Centre — courts actively encourage conciliation first, and a mediated agreement is binding and faster.</li>
+                    <li>File a petition for maintenance, judicial separation, or divorce in the Family Court of your district jurisdiction with the Marriage Certificate, Aadhaar, and children's birth certificates.</li>
+                    <li>For immediate personal safety, simultaneously apply for a Protection Order under the Protection of Women from Domestic Violence Act, 2005.</li>
+                    <li>Contact the Gurugram District Legal Services Authority (DLSA) for free legal assistance if you cannot afford a private Family Court advocate.</li>
+                </ul>
+            `,
+            insurance: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">Insurance Claim Rejection or Unfair Settlement</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> The Insurance Regulatory and Development Authority of India (IRDAI) has issued multiple circulars mandating that insurance companies settle claims fairly, within prescribed timelines (typically 30 days of receiving all documents). Arbitrary rejection of legitimate insurance claims — whether health, motor, or life — without valid documented grounds constitutes a clear "deficiency in service" under the Consumer Protection Act, 2019, and the insured person has concrete legal remedies available.</p>
+                <p class="mb-3"><strong>Insurance Ombudsman (Bima Lokpal):</strong> The Bima Lokpal is an independent, cost-free alternative dispute resolution forum established by IRDAI specifically for insurance grievances. It handles all individual insurance complaints where the claim value does not exceed Rs. 50 lakhs — completely free of charge, with awards binding on insurance companies. Hearings are conducted informally, without the need for legal representation.</p>
+                <p class="mb-3"><strong>Consumer Forum Route:</strong> If the Ombudsman route is not satisfactory, a formal consumer complaint can be filed in the District Consumer Disputes Redressal Commission (DCDRC) against the insurance company, claiming the rejected amount along with compensation for mental harassment and litigation costs.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>First, file a formal written grievance with the Insurance Company's designated Grievance Redressal Officer (GRO) and preserve the acknowledgment with a tracking/complaint number.</li>
+                    <li>If not resolved within 30 days or the resolution is unsatisfactory, approach the Insurance Ombudsman (Bima Lokpal) for your region — this service is free and binding on insurers.</li>
+                    <li>Simultaneously or alternatively, file a consumer complaint at the District Consumer Disputes Redressal Commission citing IRDAI regulations, claiming the insured sum and compensation for harassment.</li>
+                </ul>
+            `,
+            rti: `
+                <h4 class="text-lg serif-title font-semibold text-[#0F1E36] mb-2">RTI Denial or Delayed Government Information Response</h4>
+                <p class="mb-3"><strong>Core Legal Position:</strong> The Right to Information Act, 2005 is a fundamental transparency law empowering every Indian citizen to seek information from any public authority. The concerned Public Information Officer (PIO) must respond within 30 days of receipt (48 hours if the information concerns life or liberty). Providing false information, unreasonable delays, or arbitrary rejection violates the RTI Act and renders the PIO liable to penalties of up to Rs. 25,000 per instance, recoverable from their personal salary.</p>
+                <p class="mb-3"><strong>First and Second Appellate Authorities:</strong> If the PIO fails to respond or provides an unsatisfactory reply, the applicant can file a First Appeal with the First Appellate Authority (FAA) in the same department within 30 days, and a Second Appeal with the State/Central Information Commission within 90 days of the FAA's order. The Information Commission has the power to impose penalties and award compensation.</p>
+                <p class="font-semibold text-xs uppercase tracking-wider text-[#6B1D2F] mt-4">Immediate Next Steps:</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li>File a First Appeal in writing to the First Appellate Authority (FAA) of the same department within 30 days of the PIO's deadline or unsatisfactory response.</li>
+                    <li>If the FAA also fails, file a Second Appeal before the Haryana State Information Commission (HSIC) at Chandigarh, enclosing all correspondence and acknowledgment receipts.</li>
+                    <li>Complaints about persistent non-compliance can also be registered online through the RTI Online Portal (rtionline.gov.in) for Central Government departments.</li>
+                </ul>
+            `
+        };
+
+        // 2. STREAMING_CHUNK: Enriched Converter database with classification tags, bailability, and punishment limits
+        const converterDatabase = [
+            { ipc: "302", bns: "Section 103(1)", name: "Murder", details: "Chapter VI of BNS 2023. Punishment: Death or Life Imprisonment, with liabilities for a judicial fine.", cognizable: "Cognizable", bailable: "Non-Bailable", punishment: "Death or Life Imprisonment" },
+            { ipc: "420", bns: "Section 318(4)", name: "Cheating & Dishonestly Inducing Delivery", details: "Formerly IPC 420, now Section 318 of BNS. Covers fraudulent inductions, online scams, and property deceptions.", cognizable: "Cognizable", bailable: "Non-Bailable", punishment: "Up to 7 Years + Fine" },
+            { ipc: "379", bns: "Section 303(2)", name: "Theft", details: "Reorganized under Section 303 to define physical removal without standard authorization of owner.", cognizable: "Cognizable", bailable: "Bailable (First Offense)", punishment: "Up to 3 Years or Fine" },
+            { ipc: "120B", bns: "Section 61", name: "Criminal Conspiracy", details: "Now codified under Chapter IV covering abetments, systemic conspiracies, and criminal attempts.", cognizable: "Dependent on offense", bailable: "Non-Bailable", punishment: "Equivalent to crime conspired" },
+            { ipc: "323", bns: "Section 115(1)", name: "Voluntarily Causing Hurt", details: "The old IPC 323 is now Section 115, carrying streamlined physical protection guidelines.", cognizable: "Non-Cognizable", bailable: "Bailable", punishment: "Up to 1 Year or Rs. 10,000 fine" },
+            { ipc: "304A", bns: "Section 106", name: "Death by Negligence", details: "Distinguishes medical negligence from reckless hit-and-run road incidents.", cognizable: "Cognizable", bailable: "Bailable / Non-Bailable (Hit-and-Run)", punishment: "Up to 5 Years (general) / Up to 10 Years (Hit-and-Run)" },
+            { ipc: "354", bns: "Section 74", name: "Assault to Woman with Intent to Outrage Modesty", details: "Now positioned in the specialized Chapter V protecting women and children.", cognizable: "Cognizable", bailable: "Non-Bailable", punishment: "1 to 5 Years + Fine" },
+            { ipc: "506", bns: "Section 351", name: "Criminal Intimidation", details: "Covers threats intended to cause alarm to person, reputation, or private belongings.", cognizable: "Non-Cognizable", bailable: "Bailable", punishment: "Up to 2 Years or Fine" },
+            { ipc: "498A", bns: "Section 85", name: "Husband/Relative Subjecting Woman to Cruelty", details: "Preserved to criminalize marital cruelty and systemic mental/physical harassment.", cognizable: "Cognizable", bailable: "Non-Bailable", punishment: "Up to 3 Years + Fine" },
+            { ipc: "124A", bns: "Section 152", name: "Acts Endangering Sovereignty, Unity and Integrity of India", details: "Sedition replaced. Focuses entirely on armed rebellion, subversions, and secessionist movements.", cognizable: "Cognizable", bailable: "Non-Bailable", punishment: "7 Years to Life Imprisonment" }
+        ];
+
+        // 3. HIGH COURT STATE DIRECTORY
+        const courtDirectory = {
+            delhi: {
+                title: "High Court of Delhi",
+                location: "Sher Shah Road, New Delhi, Pin - 110503",
+                phone: "011-43010101",
+                email: "delhihighcourt@nic.in",
+                website: "https://delhihighcourt.nic.in"
+            },
+            bombay: {
+                title: "High Court of Bombay",
+                location: "Dr. Kane Road, Fort, Mumbai, Maharashtra - 400032",
+                phone: "022-22673468",
+                email: "hcbom.mah@nic.in",
+                website: "https://bombayhighcourt.nic.in"
+            },
+            calcutta: {
+                title: "High Court of Calcutta",
+                location: "3, Justice Radhabinod Pal Sarani, Kolkata - 700001",
+                phone: "033-22548000",
+                email: "rghc_cal@rediffmail.com",
+                website: "https://www.calcuttahighcourt.gov.in"
+            },
+            madras: {
+                title: "High Court of Madras",
+                location: "High Court Road, Chennai, Tamil Nadu - 600104",
+                phone: "044-25302000",
+                email: "reg-high.tn@nic.in",
+                website: "https://www.hcmadras.tn.nic.in"
+            },
+            karnataka: {
+                title: "High Court of Karnataka",
+                location: "Ambedkar Veedhi, Bengaluru, Karnataka - 560001",
+                phone: "080-22954601",
+                email: "hck.regjud@gmail.com",
+                website: "https://karnatakahighcourt.kar.nic.in"
+            },
+            allahabad: {
+                title: "High Court of Judicature at Allahabad",
+                location: "Nyaya Marg, Cantonment, Allahabad, Uttar Pradesh - 211017",
+                phone: "0532-2421761",
+                email: "rg@up.nic.in",
+                website: "https://www.allahabadhighcourt.in"
+            },
+            punjab: {
+                title: "High Court of Punjab & Haryana",
+                location: "Capitol Complex, Sector 1, Chandigarh, Pin - 160001",
+                phone: "0172-2562309 (EPABX)",
+                email: "rg.phhc@indianjudiciary.gov.in",
+                website: "https://highcourtchd.gov.in"
+            },
+            gujarat: {
+                title: "High Court of Gujarat",
+                location: "Sola Road, Near SG Highway, Ahmedabad, Gujarat - 380060",
+                phone: "079-27664616",
+                email: "rg-hc-guj@nic.in",
+                website: "https://gujarathighcourt.nic.in"
+            },
+            patna: {
+                title: "High Court of Judicature at Patna",
+                location: "Bailey Road, Patna, Bihar - 800001",
+                phone: "0612-2508943",
+                email: "hcpat-bih@nic.in",
+                website: "https://patnahighcourt.gov.in"
+            },
+            rajasthan: {
+                title: "High Court of Rajasthan",
+                location: "Bhagwan Das Road, Jaipur / High Court Complex, Jodhpur - 342001",
+                phone: "0291-2888300",
+                email: "hc-raj@nic.in",
+                website: "https://hcraj.nic.in"
+            },
+            kerala: {
+                title: "High Court of Kerala",
+                location: "High Court Road, Ernakulam, Kochi, Kerala - 682031",
+                phone: "0484-2562000",
+                email: "highcourt.kerala@nic.in",
+                website: "https://highcourtofkerala.nic.in"
+            },
+            telangana: {
+                title: "High Court for the State of Telangana",
+                location: "Pathargatti, High Court Road, Hyderabad - 500066",
+                phone: "040-23446345",
+                email: "reg.gen-tshc@aij.gov.in",
+                website: "https://tshc.gov.in"
+            },
+            andhra: {
+                title: "High Court of Andhra Pradesh",
+                location: "Nelapadu, Amaravati, Guntur District, AP - 522237",
+                phone: "0863-2372755",
+                email: "aphc-info@nic.in",
+                website: "https://aphc.gov.in"
+            },
+            madhya: {
+                title: "High Court of Madhya Pradesh",
+                location: "High Court Campus, Jabalpur, MP - 482001",
+                phone: "0761-2620380",
+                email: "mphc@nic.in",
+                website: "https://mphc.gov.in"
+            },
+            chhattisgarh: {
+                title: "High Court of Chhattisgarh",
+                location: "HC Campus, Sundar Nagar, Bilaspur, Chhattisgarh - 495001",
+                phone: "07752-408000",
+                email: "hccg@nic.in",
+                website: "https://highcourt.cg.gov.in"
+            },
+            jharkhand: {
+                title: "High Court of Jharkhand",
+                location: "HC Colony, Doranda, Ranchi, Jharkhand - 834002",
+                phone: "0651-2481100",
+                email: "jhc-jhr@nic.in",
+                website: "https://jharkhandhighcourt.nic.in"
+            },
+            uttarakhand: {
+                title: "High Court of Uttarakhand",
+                location: "Mall Road, Nainital, Uttarakhand - 263001",
+                phone: "05942-235141",
+                email: "hcuk@nic.in",
+                website: "https://uttarakhandhighcourt.gov.in"
+            },
+            himachalpradesh: {
+                title: "High Court of Himachal Pradesh",
+                location: "High Court Complex, Shimla, Himachal Pradesh - 171001",
+                phone: "0177-2626120",
+                email: "rg.hphc@nic.in",
+                website: "https://hphighcourt.nic.in"
+            },
+            orissa: {
+                title: "High Court of Orissa",
+                location: "Bhubaneswar-Cuttack Link Road, Cuttack, Odisha - 753002",
+                phone: "0671-2305200",
+                email: "rg.hco@ori.nic.in",
+                website: "https://orissahighcourt.nic.in"
+            },
+            jammukashmir: {
+                title: "High Court of Jammu & Kashmir and Ladakh",
+                location: "HC Complex, Jammu - 180001 (Wing: Srinagar - 190001)",
+                phone: "0191-2568099",
+                email: "reg-hc-jk@nic.in",
+                website: "https://jkhighcourt.nic.in"
+            },
+            gauhati: {
+                title: "High Court of Gauhati",
+                location: "Gopinath Bordoloi Road, Guwahati, Assam - 781001",
+                phone: "0361-2517888",
+                email: "registrar@gauhati.org",
+                website: "https://ghconline.gov.in"
+            },
+            meghalaya: {
+                title: "High Court of Meghalaya",
+                location: "HC Campus, Shillong, Meghalaya - 793001",
+                phone: "0364-2502078",
+                email: "rg-hc@meghalaya.gov.in",
+                website: "https://meghalayahighcourt.nic.in"
+            },
+            manipur: {
+                title: "High Court of Manipur",
+                location: "High Court Road, Imphal, Manipur - 795001",
+                phone: "0385-2451375",
+                email: "regmani-hc@nic.in",
+                website: "https://mhc.nic.in"
+            },
+            tripura: {
+                title: "High Court of Tripura",
+                location: "HC Road, Agartala, Tripura - 799001",
+                phone: "0381-2322200",
+                email: "hctr@nic.in",
+                website: "https://tripurahighcourt.nic.in"
+            },
+            sikkim: {
+                title: "High Court of Sikkim",
+                location: "NH-10, Gangtok, Sikkim - 737101",
+                phone: "03592-202754",
+                email: "hcsikkim@nic.in",
+                website: "https://highcourtofsikkim.nic.in"
+            }
+        };
+
+        // 4. PRINT TEMPLATES & PARAMETER SCHEMAS
+        const templatesDatabase = {
+            tenant: {
+                raw: `FORMAL DEMAND / LEGAL NOTICE\n\nDate: {NoticeDate}\n\nTo,\n{LandlordName}\n{LandlordAddress}\n\nSubject: Formal Demand Notice for the return of withheld Security Deposit of Rs. {DepositAmount}\n\nSir/Madam,\n\nUnder instructions from my client, {ClientName}, residing at {ClientAddress}, I hereby serve you with this formal Legal Notice. My client was a tenant of premises {RentalAddress} under your ownership. The tenancy stood completed and keys were peacefully handed over on {HandoverDate}.\n\nDespite complete verification of the premises, you have failed to return the Security Deposit of Rs. {DepositAmount}, which you held as a refundable reserve under the original lease agreement.\n\nTherefore, you are hereby called upon to transfer the full security deposit sum within 15 days of this notice. Failure to do so will constrain my client to initiate civil recovery suits and claim damages at your sole cost and liability.\n\nYours faithfully,\n\n{ClientName}\n{ClientContact}`,
+                params: [
+                    { id: 'NoticeDate', label: 'Notice Date', default: '2026-06-23' },
+                    { id: 'LandlordName', label: 'Landlord Name', default: 'Sharma Ji' },
+                    { id: 'LandlordAddress', label: 'Landlord Address', default: 'Sector 15, Gurugram, Haryana' },
+                    { id: 'DepositAmount', label: 'Security Deposit (Rs.)', default: '50,000' },
+                    { id: 'ClientName', label: 'Your Name', default: 'Aarav Gupta' },
+                    { id: 'ClientAddress', label: 'Your Address', default: 'DLF Phase 3, Gurugram' },
+                    { id: 'RentalAddress', label: 'Rented Property Address', default: 'Flat 402, DLF Phase 3, GGM' },
+                    { id: 'HandoverDate', label: 'Handover Date', default: '2026-05-31' },
+                    { id: 'ClientContact', label: 'Your Contact Details', default: 'aarav.gupta@email.com' }
+                ]
+            },
+            salary: {
+                raw: `FORMAL LEGAL DEMAND NOTICE BY REGISTERED POST\n\nDate: {NoticeDate}\n\nTo,\n{EmployerName}\n{EmployerAddress}\n\nSubject: Demand Notice for outstanding Unpaid Salary and Clearance of Dues of Rs. {SalaryAmount}\n\nSir/Madam,\n\nUnder instructions from my client, {ClientName}, who worked as {Designation} at your organization, I serve you with this formal demand notice. My client joined your firm on {JoinDate} and completed service up until {EndDate}.\n\nDespite continuous notifications, you have failed to disperse outstanding remuneration and end-of-service benefits amounting to Rs. {SalaryAmount}, in clear violation of the Payment of Wages Act.\n\nYou are hereby requested to clear this balance and disperse the salary within 15 days of receiving this document. In the event of non-compliance, my client shall be constrained to initiate formal suits with the Labor Commissioner and civil courts, claiming 18% annual interest.\n\nYours faithfully,\n\n{ClientName}\n{ClientContact}`,
+                params: [
+                    { id: 'NoticeDate', label: 'Notice Date', default: '2026-06-23' },
+                    { id: 'EmployerName', label: 'Employer Name/HR Manager', default: 'Acme Solutions Pvt Ltd' },
+                    { id: 'EmployerAddress', label: 'Company Address', default: 'Cyber City, Phase 2, Gurugram' },
+                    { id: 'SalaryAmount', label: 'Pending Salary (Rs.)', default: '1,20,000' },
+                    { id: 'ClientName', label: 'Your Name', default: 'Neha Verma' },
+                    { id: 'Designation', label: 'Your Designation', default: 'Senior Software Engineer' },
+                    { id: 'JoinDate', label: 'Joining Date', default: '2024-01-10' },
+                    { id: 'EndDate', label: 'Service End Date', default: '2026-04-30' },
+                    { id: 'ClientContact', label: 'Your Contact Details', default: 'neha.verma@email.com' }
+                ]
+            },
+            sho: {
+                raw: `DRAFT COMPLAINT TO THE STATION HOUSE OFFICER (SHO)\n\nDate: {ComplaintDate}\n\nTo,\nThe Station House Officer,\n{PoliceStationName}\nGurugram, Haryana\n\nSubject: Formal Complaint under Section 173 of BNSS 2023 for Registration of an FIR for {OffenseType}\n\nSir,\n\nI, {ClientName}, son/daughter of {FatherName}, residing at {ClientAddress}, wish to formally bring to your attention the commission of a cognizable offense on {IncidentDate} at approximately {IncidentTime} at {IncidentLocation}.\n\nBrief Summary of Facts:\n{BriefFacts}\n\nSince these actions constitute serious offenses under the Bharatiya Nyaya Sanhita (BNS) 2023, I request you to register this Complaint under Section 173 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) 2023 and initiate immediate investigation.\n\nYours sincerely,\n\n{ClientName}\n{ClientContact}`,
+                params: [
+                    { id: 'ComplaintDate', label: 'Complaint Date', default: '2026-06-23' },
+                    { id: 'PoliceStationName', label: 'Police Station & Sector', default: 'Sadar Police Station, Sector 38' },
+                    { id: 'OffenseType', label: 'Offense (e.g., Theft, Cheating)', default: 'Cheating and Financial Fraud' },
+                    { id: 'ClientName', label: 'Your Name', default: 'Rajesh Sen' },
+                    { id: 'FatherName', label: 'Father\'s Name', default: 'Late Somnath Sen' },
+                    { id: 'ClientAddress', label: 'Your Address', default: 'Sector 56, Gurugram' },
+                    { id: 'IncidentDate', label: 'Incident Date', default: '2026-06-18' },
+                    { id: 'IncidentTime', label: 'Incident Time', default: '14:30' },
+                    { id: 'IncidentLocation', label: 'Incident Specific Location', default: 'HDFC ATM Lane, Sector 31' },
+                    { id: 'BriefFacts', label: 'Brief Facts of Case', default: 'The accused induced me to transfer money under false pretenses and later cut off communication...' },
+                    { id: 'ClientContact', label: 'Contact Phone Number', default: '+91 98765 43210' }
+                ]
+            },
+            rti: {
+                raw: `APPLICATION UNDER SECTION 6(1) OF THE RTI ACT, 2005\n\nDate: {ApplicationDate}\n\nTo,\nThe Public Information Officer (PIO),\n{DepartmentName}\n{DepartmentLocation}\n\nSubject: Request for Information under the Right to Information (RTI) Act, 2005\n\n1. Name of Applicant: {ClientName}\n2. Address: {ClientAddress}\n\n3. Specific Details of Information Sought:\n{InformationSought}\n\n4. Application Fee Details:\nEnclosed is the requisite application fee of Rs. 10/- in the form of {FeeMethod} No. {FeeNumber}.\n\n5. I state that I am a citizen of India and the information sought falls within the jurisdiction of your public office.\n\nYours faithfully,\n\n{ClientName}\n{ClientContact}`,
+                params: [
+                    { id: 'ApplicationDate', label: 'Application Date', default: '2026-06-23' },
+                    { id: 'DepartmentName', label: 'Department / Authority Name', default: 'Municipal Corporation of Gurugram (MCG)' },
+                    { id: 'DepartmentLocation', label: 'Department Address', default: 'Civil Lines, Gurugram, Haryana' },
+                    { id: 'ClientName', label: 'Your Name', default: 'Priya Chawla' },
+                    { id: 'ClientAddress', label: 'Your Address', default: 'Sector 45, Gurugram' },
+                    { id: 'InformationSought', label: 'Information Required', default: 'Certified copies of layout road sanction and drainage construction approval plans for Sector 45 during FY 2025-2026...' },
+                    { id: 'FeeMethod', label: 'Fee Payment Method', default: 'Postal Order' },
+                    { id: 'FeeNumber', label: 'Instrument / Order Number', default: '54G32109' },
+                    { id: 'ClientContact', label: 'Your Contact Phone', default: '+91 99999 88888' }
+                ]
+            },
+            intern: {
+                raw: `APPLICATION FOR PARALEGAL / LEGAL INTERNSHIP\n\nDate: {ApplicationDate}\n\nTo,\n{RecruiterName}\n{FirmName}\n{FirmAddress}\n\nSubject: Application for Legal Internship for the month of {InternMonth}\n\nSir/Madam,\n\nI, Tanaya Yadav, a dedicated and hardworking law student, write to express my strong interest in pursuing a legal internship at your esteemed chambers/firm during {InternMonth}.\n\nThrough my academic journey, I have developed a deep fascination for exploring diverse fields of law. I am an empathetic, confident communicator, able to perform diligently under strain and collaborate effectively within a team environment. My focus is not only on acquiring legal drafting experience but also on promoting accessible legal aid and mentoring peers in academic environments.\n\nI am eager to contribute my research skills, legal interpretation, and diligent analysis to your current case files and client representations. My resume is enclosed for your kind consideration.\n\nThank you for your time and review.\n\nSincerely,\n\nTanaya Yadav\n{ClientContact}`,
+                params: [
+                    { id: 'ApplicationDate', label: 'Application Date', default: '2026-06-23' },
+                    { id: 'RecruiterName', label: 'Recruiter / Advocate Name', default: 'Advocate Vinay Rao' },
+                    { id: 'FirmName', label: 'Law Firm / Chamber Name', default: 'Rao & Associates Chambers' },
+                    { id: 'FirmAddress', label: 'Firm Address', default: 'District Court Complex, Gurugram' },
+                    { id: 'InternMonth', label: 'Internship Month & Year', default: 'August 2026' },
+                    { id: 'ClientContact', label: 'Your Contact Details', default: 'tanaya.yadav@email.com' }
+                ]
+            },
+            consumer: {
+                raw: `COMPLAINT BEFORE THE DISTRICT CONSUMER DISPUTES REDRESSAL COMMISSION\n\nComplaint No.: ___________     Date: {ComplaintDate}\n\nComplainant:\nName: {ClientName}\nAddress: {ClientAddress}\nContact: {ClientContact}\n\nOpposite Party:\n{SellerName}\n{SellerAddress}\n\nSubject: Complaint for Defective Product / Deficient Service & Claim for Compensation\n\nHONOURED COMMISSION,\n\n1. FACTS OF THE CASE:\nThe Complainant, {ClientName}, purchased {ProductName} from the Opposite Party on {PurchaseDate} for a consideration of Rs. {ProductAmount}/-, as evidenced by the enclosed tax invoice / receipt.\n\n2. GRIEVANCE:\nThe said product/service was found to be defective and deficient in the following manner:\n{GrievanceDetails}\n\nDespite repeated requests for repair, replacement, or refund, the Opposite Party failed to provide any satisfactory redressal.\n\n3. LEGAL BASIS:\nThe aforesaid acts constitute a "deficiency in service" and "unfair trade practice" under the Consumer Protection Act, 2019.\n\n4. RELIEF CLAIMED:\nThe Complainant respectfully prays that this Hon'ble Commission may be pleased to:\n  (a) Direct the Opposite Party to refund the full purchase amount of Rs. {ProductAmount}/- with interest at 9% per annum.\n  (b) Award compensation of Rs. {CompensationAmount}/- for mental distress, harassment, and inconvenience.\n  (c) Award the costs of this complaint proceeding.\n\nPlace: Gurugram     Date: {ComplaintDate}\n\nYours faithfully,\n{ClientName}`,
+                params: [
+                    { id: 'ComplaintDate', label: 'Filing Date', default: '2026-06-23' },
+                    { id: 'ClientName', label: 'Your Name (Complainant)', default: 'Sunita Kapoor' },
+                    { id: 'ClientAddress', label: 'Your Full Address', default: 'Sector 57, Gurugram, Haryana' },
+                    { id: 'ClientContact', label: 'Your Phone / Email', default: '+91 98765 12345' },
+                    { id: 'SellerName', label: 'Seller / Opposite Party Name', default: 'TechMart Electronics Pvt Ltd' },
+                    { id: 'SellerAddress', label: 'Seller / Company Address', default: 'Ambience Mall, NH-48, Gurugram' },
+                    { id: 'ProductName', label: 'Product / Service Description', default: 'Smart LED Television, 55 inch, Model X900' },
+                    { id: 'PurchaseDate', label: 'Purchase Date', default: '2026-05-10' },
+                    { id: 'ProductAmount', label: 'Purchase Amount (Rs.)', default: '45,000' },
+                    { id: 'GrievanceDetails', label: 'Specific Defect / Grievance', default: 'The TV screen developed permanent horizontal lines within 2 weeks. Seller refused replacement citing opened seal despite manufacturing defect.' },
+                    { id: 'CompensationAmount', label: 'Compensation Claimed (Rs.)', default: '15,000' }
+                ]
+            },
+            loan: {
+                raw: `DEMAND NOTICE FOR RECOVERY OF LOAN AMOUNT\n(To be sent by Registered Post with Acknowledgement Due)\n\nDate: {NoticeDate}\n\nTo,\n{BorrowerName}\n{BorrowerAddress}\n\nSubject: Legal Demand Notice for Immediate Recovery of Outstanding Loan Amount of Rs. {LoanAmount}/-\n\nSir/Madam,\n\nThis formal Demand Notice is being issued on behalf of and at the instructions of my client, {LenderName}, residing at {LenderAddress}.\n\nFACTS:\nYou had borrowed a sum of Rs. {LoanAmount}/- from my client on {LoanDate}, with a solemn promise to repay the entire amount with applicable interest by {DueDate}. This transaction is evidenced by a signed Acknowledgment / Promissory Note / digital bank transfer records.\n\nDespite the passage of the agreed repayment period and repeated personal requests and written reminders by my client, you have wilfully failed and neglected to repay the said outstanding loan amount. My client has suffered considerable financial hardship on account of your inexcusable default.\n\nDEMAND:\nYou are hereby legally called upon to repay the outstanding principal sum of Rs. {LoanAmount}/- along with interest at 18% per annum from {DueDate} to the date of actual payment, within 15 days from the receipt of this notice.\n\nFailure to comply shall leave my client with no option but to initiate civil recovery proceedings under the Code of Civil Procedure, 1908, and file a criminal complaint under BNS Section 316 (Criminal Breach of Trust) and BNS Section 318 (Cheating), at your sole risk, cost, and consequence.\n\nYours faithfully,\n{LenderName}\n{LenderContact}`,
+                params: [
+                    { id: 'NoticeDate', label: 'Notice Date', default: '2026-06-23' },
+                    { id: 'BorrowerName', label: "Borrower's Full Name", default: 'Vikram Malhotra' },
+                    { id: 'BorrowerAddress', label: "Borrower's Address", default: 'DLF Phase 1, Gurugram, Haryana' },
+                    { id: 'LenderName', label: 'Your Name (Lender)', default: 'Anil Sharma' },
+                    { id: 'LenderAddress', label: 'Your Address', default: 'Sector 23, Gurugram, Haryana' },
+                    { id: 'LoanAmount', label: 'Loan Amount (Rs.)', default: '2,00,000' },
+                    { id: 'LoanDate', label: 'Date Loan Was Given', default: '2025-09-01' },
+                    { id: 'DueDate', label: 'Original Repayment Due Date', default: '2026-03-01' },
+                    { id: 'LenderContact', label: 'Your Contact Details', default: 'anil.sharma@email.com | +91 9876543210' }
+                ]
+            },
+            cyber: {
+                raw: `COMPLAINT TO CYBER CRIME CELL / POLICE STATION\n\nDate: {ComplaintDate}\n\nTo,\nThe Station House Officer / In-Charge, Cyber Crime Cell,\n{PoliceStation}\nGurugram, Haryana\n\nSubject: Complaint and Request for FIR Registration — Online Financial Fraud under IT Act 2000 & BNS 2023\n\nSir,\n\nI, {ClientName}, son/daughter of ____________, residing at {ClientAddress}, Contact: {ClientContact}, most respectfully submit this complaint regarding a cyber fraud committed against me.\n\nDATE & TIME OF INCIDENT: {IncidentDate} at approximately {IncidentTime}\n\nMODE OF FRAUD:\n{FraudMode}\n\nAMOUNT DEFRAUDED: Rs. {FraudAmount}/-\n\nTRANSACTION DETAILS:\n{TransactionDetails}\n\nSUSPECT DETAILS (if available): {SuspectDetails}\n\nCYBER CRIME PORTAL REFERENCE: I have already reported this incident on the National Cyber Crime Reporting Portal (cybercrime.gov.in) / Helpline 1930. Reference No.: {CyberCrimeRef}\n\nPRAYER:\nI respectfully request your office to:\n  1. Register an FIR under Sections 66C and 66D of the IT Act, 2000 and Section 318 (Cheating) of BNS 2023.\n  2. Urgently coordinate with the victim's bank and the beneficiary bank to freeze all associated accounts.\n  3. Initiate investigation, trace the accused, and recover the defrauded amount.\n\nDocuments attached: Bank statements, transaction screenshots, call recordings, email records.\n\nYours sincerely,\n{ClientName}\n{ClientContact}`,
+                params: [
+                    { id: 'ComplaintDate', label: 'Complaint Date', default: '2026-06-23' },
+                    { id: 'PoliceStation', label: 'Police Station / Cyber Cell Name', default: 'Cyber Crime Cell, Sadar Police Station, Sector 38' },
+                    { id: 'ClientName', label: 'Your Full Name', default: 'Meera Joshi' },
+                    { id: 'ClientAddress', label: 'Your Address', default: 'Sector 47, Gurugram, Haryana' },
+                    { id: 'ClientContact', label: 'Your Phone / Email', default: '+91 98110 22334' },
+                    { id: 'IncidentDate', label: 'Date of Fraud Incident', default: '2026-06-20' },
+                    { id: 'IncidentTime', label: 'Time of Fraud', default: '11:30 AM' },
+                    { id: 'FraudMode', label: 'How the Fraud Was Committed', default: 'Received a fraudulent call from someone posing as a bank KYC officer. Provided OTP under duress, and Rs. 35,000 was transferred via UPI without my consent.' },
+                    { id: 'FraudAmount', label: 'Amount Defrauded (Rs.)', default: '35,000' },
+                    { id: 'TransactionDetails', label: 'Transaction UTR / Reference No.', default: 'UTR: 326549871234 | Bank: State Bank of India | Date: 2026-06-20' },
+                    { id: 'SuspectDetails', label: 'Suspect / Fraudster Info (if known)', default: 'Fraudulent caller number: +91 70000 12345 (spoofed number, appeared as HDFC Bank)' },
+                    { id: 'CyberCrimeRef', label: 'National Cyber Crime Portal Reference No.', default: 'NCRP-2026-GGR-00934' }
+                ]
+            },
+            eviction: {
+                raw: `FORMAL NOTICE TO VACATE PREMISES\n(To be served by Registered Post / In Person with Acknowledgment)\n\nDate: {NoticeDate}\n\nTo,\n{TenantName}\nCurrently Occupying: {PropertyAddress}\n\nSubject: Legal Notice to Vacate the Tenanted Premises — {PropertyAddress}\n\nDear {TenantName},\n\nI, {OwnerName}, am the registered and legal owner of the property situated at {PropertyAddress}. You have been occupying the said premises as a tenant under my ownership since {TenancyStartDate}.\n\nThis notice formally communicates to you that the tenancy agreement in respect of the above premises stands terminated with effect from {VacateByDate}, on the following legal grounds:\n\nGROUNDS FOR TERMINATION:\n{VacatingReason}\n\nYou are hereby called upon to peacefully vacate the premises and hand over actual vacant possession of the property, along with all sets of keys, by {VacateByDate}.\n\nSECURITY DEPOSIT:\nUpon vacating the property in good and tenantable condition (subject to fair wear and tear), the security deposit of Rs. {DepositAmount}/- shall be duly returned to you within 30 days of handing over peaceful vacant possession, after due deduction of any outstanding utility dues or verified damage repair costs.\n\nPlease be advised that failure to vacate by the stipulated date will leave me with no option but to initiate lawful eviction proceedings before the competent Rent Controller / Civil Court under applicable tenancy legislation, and claim mesne profits and damages at your sole risk and cost.\n\nYours sincerely,\n{OwnerName}\n{OwnerContact}`,
+                params: [
+                    { id: 'NoticeDate', label: 'Notice Date', default: '2026-06-23' },
+                    { id: 'TenantName', label: "Tenant's Full Name", default: 'Deepak Singh' },
+                    { id: 'PropertyAddress', label: 'Full Property Address', default: 'Flat 302, Sector 15 Part-1, Gurugram, Haryana' },
+                    { id: 'OwnerName', label: 'Your Name (Owner)', default: 'Sunita Arora' },
+                    { id: 'TenancyStartDate', label: 'Tenancy Start Date', default: '2024-01-01' },
+                    { id: 'VacateByDate', label: 'Vacate Deadline (30+ days notice)', default: '2026-07-25' },
+                    { id: 'VacatingReason', label: 'Legal Ground for Termination', default: 'Non-payment of monthly rent for three consecutive months (April, May, and June 2026), totalling Rs. 45,000 in arrears.' },
+                    { id: 'DepositAmount', label: 'Security Deposit Amount (Rs.)', default: '40,000' },
+                    { id: 'OwnerContact', label: 'Owner Contact Details', default: 'sunita.arora@email.com | +91 98765 00001' }
+                ]
+            },
+            maintenance: {
+                raw: `APPLICATION FOR INTERIM MAINTENANCE BEFORE FAMILY COURT\n\nIn the Hon'ble Family Court at Gurugram\n\nCase No.: ___________ / 2026\n\nIn the matter of:\n{ApplicantName}                                    ...Applicant/Petitioner\nversus\n{RespondentName}                                   ...Respondent\n\nAPPLICATION UNDER SECTION 144 BNSS 2023 / SECTION 24 HMA 1955\nFOR GRANT OF INTERIM MAINTENANCE AND LITIGATION EXPENSES\n\nTo the Hon'ble Judge, Family Court, Gurugram,\n\nThe Applicant above-named most respectfully states as follows:\n\n1. The Applicant and Respondent are legally married since {MarriageDate} as evidenced by the enclosed marriage certificate.\n\n2. The Applicant has been residing separately from the Respondent since {SeparationDate} due to the Respondent's acts of cruelty, desertion, and failure to maintain.\n\n3. The Applicant has no independent source of income and is entirely dependent on the Respondent. The Respondent is gainfully employed / runs a business with a monthly income of approximately Rs. {RespondentIncome}/-.\n\n4. The Applicant requires a monthly sum of Rs. {MaintenanceAmount}/- for reasonable living expenses including food, shelter, clothing, and medical needs.\n\nPRAYER:\nIt is respectfully prayed that this Hon'ble Court may be pleased to:\n  (a) Grant interim maintenance of Rs. {MaintenanceAmount}/- per month to the Applicant from the date of filing.\n  (b) Award Rs. {LitigationAmount}/- towards litigation expenses.\n  (c) Pass such other orders as this Court deems fit and proper.\n\nDate: {ApplicationDate}     Place: Gurugram\n\nApplicant\n{ApplicantName}\n{ApplicantContact}`,
+                params: [
+                    { id: 'ApplicationDate', label: 'Application Date', default: '2026-06-23' },
+                    { id: 'ApplicantName', label: 'Your Name (Applicant)', default: 'Priya Sharma' },
+                    { id: 'ApplicantContact', label: 'Your Contact / Advocate Contact', default: '+91 99001 22334' },
+                    { id: 'RespondentName', label: "Spouse's Name (Respondent)", default: 'Rahul Sharma' },
+                    { id: 'MarriageDate', label: 'Date of Marriage', default: '2021-02-14' },
+                    { id: 'SeparationDate', label: 'Date of Separation', default: '2025-11-01' },
+                    { id: 'RespondentIncome', label: "Respondent's Approximate Monthly Income (Rs.)", default: '85,000' },
+                    { id: 'MaintenanceAmount', label: 'Monthly Maintenance Claimed (Rs.)', default: '25,000' },
+                    { id: 'LitigationAmount', label: 'Litigation Expenses Claimed (Rs.)', default: '20,000' }
+                ]
+            },
+            anticipatory: {
+                raw: `LETTER TO ADVOCATE — REQUEST FOR ANTICIPATORY BAIL APPLICATION\n\nDate: {LetterDate}\n\nTo,\n{AdvocateName}\n{AdvocateAddress}\n\nSubject: Instructions to File Anticipatory Bail Application under Section 482 BNSS 2023\n\nRespected {AdvocateName},\n\nI, {ClientName}, residing at {ClientAddress}, Contact: {ClientContact}, am writing to formally instruct and authorize you to file an application for Anticipatory Bail on my behalf before the Hon'ble {CourtName}.\n\nBACKGROUND OF THE APPREHENSION:\n{CaseBackground}\n\nI genuinely apprehend arrest in connection with the above matter. I am not a flight risk, have no prior criminal record, and am a permanent resident at the address above. I am fully prepared to cooperate with the investigation, appear before the investigating authorities as and when required, and surrender my passport/travel documents if directed by the Hon'ble Court.\n\nGROUNDS FOR ANTICIPATORY BAIL:\n1. The case against me is false, fabricated, and motivated by malice.\n2. I have been a law-abiding citizen with deep community and family roots in Gurugram.\n3. I undertake to fully cooperate with any lawful investigation.\n\nKindly file the Anticipatory Bail Application at the earliest and keep me informed of the hearing date.\n\nI undertake to pay your agreed professional fees as discussed.\n\nYours faithfully,\n{ClientName}\n{ClientContact}`,
+                params: [
+                    { id: 'LetterDate', label: 'Letter Date', default: '2026-06-23' },
+                    { id: 'AdvocateName', label: 'Advocate / Lawyer Name', default: 'Adv. Ramesh Tandon' },
+                    { id: 'AdvocateAddress', label: 'Advocate Office Address', default: 'District Courts Complex, Sector 15, Gurugram' },
+                    { id: 'ClientName', label: 'Your Full Name', default: 'Arjun Mehta' },
+                    { id: 'ClientAddress', label: 'Your Full Address', default: 'Sector 82, Gurugram, Haryana' },
+                    { id: 'ClientContact', label: 'Your Phone / Email', default: '+91 99887 11223' },
+                    { id: 'CourtName', label: 'Court Name (Sessions / High Court)', default: 'Sessions Court, Gurugram' },
+                    { id: 'CaseBackground', label: 'Brief Background of the Apprehension', default: 'A false complaint under BNS Section 318 has been filed by my former business partner Mr. X, alleging cheating in connection with a business dispute that is entirely civil in nature and pending before the Civil Court.' }
+                ]
+            }
+        };
+
+        // 5. EXTENSIVE GLOSSARY DATABASE
+        const glossaryDatabase = [
+            // CONSTITUTIONAL LAW
+            { term: "Preamble", category: "const", definition: "The introductory statement of the Constitution setting out the guiding purpose, principles, and philosophy of the nation (Justice, Liberty, Equality, Fraternity)." },
+            { term: "Article 14", category: "const", definition: "Guarantees that the State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India." },
+            { term: "Article 19", category: "const", definition: "Guarantees vital democratic freedoms including speech, peaceful assembly, association, movement, residence, and practicing any profession." },
+            { term: "Article 21", category: "const", definition: "Protection of Life and Personal Liberty. No person shall be deprived of their life or personal liberty except according to procedure established by law." },
+            { term: "Article 21A", category: "const", definition: "The State shall provide free and compulsory education to all children of the age of six to fourteen years." },
+            { term: "Article 22", category: "const", definition: "Guarantees protection against arbitrary arrest and detention, securing the right to be informed of grounds of arrest and consult a legal practitioner." },
+            { term: "Article 32", category: "const", definition: "Gives citizens the right to petition the Supreme Court directly to enforce Fundamental Rights via Writs (Habeas Corpus, Mandamus, Prohibition, Quo Warranto, Certiorari)." },
+            { term: "Article 226", category: "const", definition: "Empowers State High Courts to issue directions, orders, and writs for the enforcement of fundamental rights or for any other legal purpose." },
+            
+            // BHARATIYA NYAYA SANHITA (BNS) 2023
+            { term: "BNS Section 103(1)", category: "bns", definition: "Punishment for Murder (formerly IPC 302). Mandates death penalty or imprisonment for life, along with liability to pay a fine." },
+            { term: "BNS Section 318", category: "bns", definition: "Provisions against cheating and dishonestly inducing delivery of property (formerly IPC 420). Covers fraud, deception, and online financial scams." },
+            { term: "BNS Section 303", category: "bns", definition: "Defines and punishes theft of moveable property (formerly IPC 379). It includes physical taking without consent and structured penalties." },
+            { term: "BNS Section 61", category: "bns", definition: "When two or more persons agree to do, or cause to be done, an illegal act (formerly IPC 120B)." },
+            { term: "BNS Section 111", category: "bns", definition: "Newly introduced category targeting kidnapping, robbery, land grabbing, contract killing, and economic offences run by organized syndicates." },
+            { term: "BNS Section 113", category: "bns", definition: "Newly codified section in the general penal code defining acts intending to threaten the unity, integrity, security, or sovereignty of India." },
+            { term: "BNS Section 115", category: "bns", definition: "Defines simple bodily hurt voluntarily caused to any person, carrying streamlined terms of physical safety checks (formerly IPC 323)." },
+            { term: "BNS Section 106", category: "bns", definition: "Punishes causing death by rash or negligent acts (formerly IPC 304A). Distinguishes general medical negligence from hit-and-run motor vehicle cases." },
+            { term: "BNS Section 74", category: "bns", definition: "Assault or criminal force to a woman with intent to outrage her modesty (formerly IPC 354). Reorganized under centralized gender protection chapters." },
+            { term: "BNS Section 356", category: "bns", definition: "Covers harm to a person's reputation. Uniquely introduces the modern reformative sentence of 'Community Service' for first-time offences." },
+
+            // BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS) 2023
+            { term: "BNSS Section 173", category: "bnss", definition: "Governs the registration of FIRs (formerly CrPC 154). Expressly legalizes 'Zero FIR' and mandates digital compilation of reports." },
+            { term: "BNSS Section 35", category: "bnss", definition: "Replaces old CrPC codes on police arrest powers. Outlines explicit safeguards, medical checks, and rights of the arrested person." },
+            { term: "BNSS Section 107", category: "bnss", definition: "Procedural framework allowing police and courts to attach, freeze, or confiscate property derived from criminal activity during trials." },
+            { term: "BNSS Section 480", category: "bnss", definition: "Outlines when bail may be taken in cases of non-bailable offences, regulating systemic conditional releases during investigations." },
+            { term: "Plea Bargaining", category: "bnss", definition: "A pre-trial negotiation process enabling an accused to plead guilty in exchange for a lighter sentence, avoiding long litigation delays." },
+            { term: "Summary Trial", category: "bnss", definition: "A fast-track legal trial method for minor crimes (punishable by under 3 years) aimed at rapidly clearing judicial backlogs." },
+            { term: "Zero FIR", category: "bnss", definition: "A procedural mandate under BNSS 173 allowing a victim to file an FIR at any police station in India, regardless of where the crime occurred." },
+            { term: "Cognizable Offence", category: "bnss", definition: "A serious crime category where a police officer can arrest a suspect immediately without a judicial warrant." },
+            { term: "Non-Cognizable Offence", category: "bnss", definition: "A less severe crime where the police have no power to arrest without a warrant and must seek direct court approval to investigate." },
+
+            // GENERAL CIVIL & LEGAL REMEDIES
+            { term: "Vakalatnama", category: "common", definition: "A formal written document authorizing an advocate to represent a client in a court, sign documents, and plead matters on their behalf." },
+            { term: "Affidavit", category: "common", definition: "A written statement of facts sworn voluntarily before an authorized legal officer or notary public." },
+            { term: "Injunction", category: "common", definition: "A judicial order requiring a party to do or refrain from doing a specific act (e.g., stopping a demolition or unauthorized construction)." },
+            { term: "Suo Motu", category: "common", definition: "A Latin term meaning 'on its own motion'. Refers to a court taking action on a matter without a formal petition being filed." },
+            { term: "Ad-Interim Order", category: "common", definition: "A temporary legal order issued by a court to preserve the current state of affairs until a full hearing is conducted." },
+            { term: "PIL (Public Interest Litigation)", category: "common", definition: "Legal action initiated in a court of law for the enforcement of public interest or general human rights." },
+            { term: "Caveat Emptor", category: "common", definition: "The commercial principle that the buyer alone is responsible for checking the quality and suitability of goods before a purchase is made." },
+
+            // ADDITIONAL CONSTITUTIONAL LAW
+            { term: "Article 12", category: "const", definition: "Defines 'State' for purposes of Part III (Fundamental Rights) — includes the Government and Parliament of India, State Governments and Legislatures, and all local or other authorities within India." },
+            { term: "Article 13", category: "const", definition: "Declares any law inconsistent with or in abridgment of Fundamental Rights to be void to the extent of the inconsistency. Foundation for judicial review of legislation." },
+            { term: "Article 15", category: "const", definition: "Prohibits the State from discriminating against any citizen on grounds of religion, race, caste, sex, or place of birth. Clauses (3) & (4) permit special provisions for women, children, and socially/educationally backward classes." },
+            { term: "Article 16", category: "const", definition: "Guarantees equality of opportunity for all citizens in matters of public employment. Permits reservations for backward classes, SC/ST communities in government posts." },
+            { term: "Article 17", category: "const", definition: "Abolishes 'Untouchability' in any form. Enforcement of any disability arising from Untouchability is declared an offence punishable in accordance with law." },
+            { term: "Article 20", category: "const", definition: "Provides three protections against criminal conviction: (1) No ex post facto law (retroactive criminalization), (2) No double jeopardy, (3) No self-incrimination (right to silence)." },
+            { term: "Article 23", category: "const", definition: "Prohibits traffic in human beings and all forms of forced labour (begar). Violation is an offence punishable by law, subject to exceptions for compulsory public service." },
+            { term: "Article 24", category: "const", definition: "Prohibits the employment of children below the age of 14 years in any factory, mine, or other hazardous occupation." },
+            { term: "Article 25", category: "const", definition: "Guarantees freedom of conscience and the right to freely profess, practice, and propagate religion, subject to public order, morality, and health." },
+            { term: "Article 39A", category: "const", definition: "A Directive Principle requiring the State to ensure that the legal system promotes justice on the basis of equal opportunity, and to provide free legal aid to ensure that no citizen is denied justice on grounds of economic or other disability." },
+            { term: "Article 44", category: "const", definition: "A Directive Principle directing the State to endeavour to secure a Uniform Civil Code (UCC) for all citizens throughout the territory of India." },
+            { term: "Article 51A", category: "const", definition: "Lists the Fundamental Duties of every citizen of India — including respect for the Constitution, the national flag, the national anthem, and protecting the sovereignty and unity of India. Added by the 42nd Amendment, 1976." },
+            { term: "Article 300A", category: "const", definition: "Guarantees that no person shall be deprived of his property save by authority of law. A Constitutional right (not a Fundamental Right) protecting private ownership." },
+            { term: "Article 352", category: "const", definition: "Empowers the President to proclaim a National Emergency if the security of India or any part is threatened by war, external aggression, or armed rebellion. Parliament must approve it within one month." },
+            { term: "Article 356", category: "const", definition: "Empowers the President to impose President's Rule (State Emergency) if he is satisfied that the governance of a State cannot be carried on in accordance with Constitutional provisions." },
+            { term: "Directive Principles of State Policy", category: "const", definition: "Non-justiciable guidelines in Part IV (Articles 36–51) directing the State in policy-making to achieve socio-economic justice, a welfare state, and international peace. Cannot be enforced in court but are fundamental to governance." },
+            { term: "Habeas Corpus", category: "const", definition: "A writ meaning 'produce the body'. Issued by High Courts/Supreme Court to direct the release of a person illegally detained. The most important writ for personal liberty under Articles 32 and 226." },
+            { term: "Mandamus", category: "const", definition: "A writ commanding a public authority, inferior court, or government official to perform a mandatory public duty which they have failed to perform." },
+            { term: "Certiorari", category: "const", definition: "A writ by which a superior court calls up the records of an inferior court to quash its decision if it has acted without or in excess of jurisdiction, or in violation of natural justice." },
+            { term: "Prohibition", category: "const", definition: "A writ issued to prevent an inferior court or tribunal from exceeding or usurping its jurisdiction while a proceeding is still pending before it." },
+            { term: "Quo Warranto", category: "const", definition: "A writ challenging a person's right to hold a public office. A court can inquire 'by what authority' (quo warranto) a person claims to hold a particular office and oust an interloper." },
+            { term: "Ninth Schedule", category: "const", definition: "A Constitutional appendage (added by 1st Amendment, 1951) containing laws shielded from judicial review for violation of Fundamental Rights — primarily land reform legislations. However, the Supreme Court in I.R. Coelho (2007) held that post-April 24, 1973 insertions can be reviewed." },
+
+            // ADDITIONAL BNS 2023
+            { term: "BNS Section 63", category: "bns", definition: "Defines 'rape' in Indian law — sexual intercourse by a man with a woman without her consent or against her will under seven specified circumstances, replacing IPC Section 375." },
+            { term: "BNS Section 64", category: "bns", definition: "Punishment for rape — rigorous imprisonment of not less than ten years, extendable to life. Introduced enhanced penalties including death for repeat offenders." },
+            { term: "BNS Section 70", category: "bns", definition: "Provides punishment for gang rape (formerly IPC 376D) — minimum rigorous imprisonment of 20 years, extendable to life, for each person in a group acting in furtherance of a common intention." },
+            { term: "BNS Section 77", category: "bns", definition: "Criminalizes voyeurism — capturing or disseminating images of a woman's private acts without her consent. Punishment: up to 3 years, first offense; up to 7 years, subsequent offenses." },
+            { term: "BNS Section 78", category: "bns", definition: "Criminalizes stalking — following a woman or repeatedly contacting her when she has clearly indicated her disinterest. Digital monitoring and following online is expressly included (formerly IPC 354D)." },
+            { term: "BNS Section 95", category: "bns", definition: "Punishes whoever, intending to insult the modesty of a woman, utters any word, makes any sound or gesture, or exhibits any object. Covers eve-teasing and public harassment." },
+            { term: "BNS Section 140", category: "bns", definition: "Punishes assault or criminal force used to deter a public servant from discharging their duty (formerly IPC 353). Imprisonment up to 2 years or fine." },
+            { term: "BNS Section 238", category: "bns", definition: "Punishes counterfeiting of Indian currency notes or bank notes — rigorous imprisonment up to life and fine (formerly IPC 489A). Reflects India's escalated stance on financial crime." },
+            { term: "BNS Section 299", category: "bns", definition: "Defines extortion — putting a person in fear of injury to wrongfully compel them to deliver property, valuable security, or do an act (formerly IPC 383). Punishment: up to 3 years + fine." },
+            { term: "BNS Section 308", category: "bns", definition: "Defines and punishes robbery — theft combined with violence or causing fear of violence, immediate or imminent (formerly IPC 390). Punishment: up to 10 years + fine; life imprisonment if committed on a highway." },
+            { term: "BNS Section 316", category: "bns", definition: "Defines criminal breach of trust — entrusting property to a person who dishonestly misappropriates or converts it to their own use (formerly IPC 406). Punishment: up to 3 years, or fine, or both." },
+            { term: "BNS Section 351", category: "bns", definition: "Punishes criminal intimidation — threatening another with injury to their person, reputation, or property to cause alarm and induce them to do a wrongful act (formerly IPC 506)." },
+
+            // ADDITIONAL BNSS 2023
+            { term: "BNSS Section 43", category: "bnss", definition: "Governs the search of an arrested person. A female accused can only be searched by a female police officer, with strict preservation of decency." },
+            { term: "BNSS Section 47", category: "bnss", definition: "Mandates that a police officer making an arrest must immediately communicate the full grounds of arrest to the arrested person, and inform a nominated family member or friend." },
+            { term: "BNSS Section 482", category: "bnss", definition: "Governs Anticipatory Bail — a pre-arrest bail granted by a Sessions Court or High Court to a person apprehending arrest, preventing their detention from the moment of arrest." },
+            { term: "Anticipatory Bail", category: "bnss", definition: "Bail granted before arrest under BNSS Section 482. A person can apply to the Sessions Court or High Court apprehending arrest in a non-bailable offence. If granted, the person is released on arrest itself." },
+            { term: "Remand", category: "bnss", definition: "A judicial order extending the detention of an accused beyond 24 hours. Police Remand (custody for interrogation, max 15 days) and Judicial Remand (custody in jail pending trial) are the two types." },
+            { term: "Chargesheet", category: "bnss", definition: "The formal police report submitted to the Magistrate under BNSS Section 193 after investigation. It contains the names of accused, charges proposed, evidence, and witness list — triggering the trial process." },
+            { term: "BNSS Section 530", category: "bnss", definition: "Mandates that trials be conducted in a time-bound manner. All trials under BNSS should be completed within 3 years from commencement, a key reform to reduce pendency in Indian courts." },
+            { term: "BNSS Section 105", category: "bnss", definition: "Introduces mandatory videography of search and seizure proceedings at crime scenes. This digital recording is admissible as evidence, preventing tampering claims." },
+
+            // BHARATIYA SAKSHYA ADHINIYAM (BSA) 2023
+            { term: "BSA 2023 (Overview)", category: "bsa", definition: "The Bharatiya Sakshya Adhiniyam 2023 replaced the Indian Evidence Act 1872. It modernizes evidence law to recognize electronic records, digital documents, and audio-visual statements as primary evidence." },
+            { term: "BSA Section 57", category: "bsa", definition: "Grants full admissibility to electronic and digital records — emails, WhatsApp messages, CCTV footage, server logs — as primary evidence in courts, provided proper certification is attached." },
+            { term: "Primary Evidence (BSA)", category: "bsa", definition: "Under BSA, primary evidence includes the original document AND any electronic/digital record stored in a server or device. All copies of electronic originals are treated as primary evidence." },
+            { term: "Secondary Evidence (BSA)", category: "bsa", definition: "Copies, oral accounts of documents, or certified copies of originals. Secondary evidence is admissible when the original is unavailable, lost, in opponent's custody, or when original has been admitted." },
+            { term: "Dying Declaration (BSA Section 26)", category: "bsa", definition: "A statement made by a person who is dying about the cause or circumstances of their death. Admissible under BSA Section 26 because the presumption is a dying person has no motive to lie." },
+            { term: "Confession (BSA)", category: "bsa", definition: "An admission by a person accused of an offence that they are guilty. Under BSA, confessions made to police officers are inadmissible unless made in presence of a Magistrate. A co-accused's confession cannot be used as sole basis for conviction." },
+            { term: "BSA Section 23", category: "bsa", definition: "Declares that an admission is not relevant if it was made on a condition of confidentiality, or if the court finds it was made under inducement, threat, or promise from a person in authority." },
+            { term: "Expert Opinion (BSA Section 39)", category: "bsa", definition: "Courts can refer to the opinions of experts in science, art, handwriting, or foreign law. BSA expands the category of experts to include digital forensics specialists and cyber-security analysts." },
+            { term: "Burden of Proof (BSA)", category: "bsa", definition: "The duty of proving a fact in dispute. Generally, the prosecution bears the burden of proving guilt beyond reasonable doubt. In certain offences (e.g., dowry death, possession of contraband), the burden shifts to the accused." },
+
+            // ADDITIONAL GENERAL CIVIL / LEGAL REMEDIES
+            { term: "Res Judicata", category: "common", definition: "A doctrine barring re-litigation of a matter already decided by a competent court between the same parties on the same issue. Prevents multiplicity of proceedings and ensures finality of judgments." },
+            { term: "Locus Standi", category: "common", definition: "The legal standing or right of a party to bring an action before a court. A person must demonstrate a sufficient connection to and harm from the subject matter to have locus standi." },
+            { term: "Ex-Parte Decree", category: "common", definition: "A court order or decree passed in the absence of one party to the proceedings because that party failed to appear despite being served with notice. Can be set aside on sufficient cause." },
+            { term: "Contempt of Court", category: "common", definition: "Any act that disrespects, disobeys, or undermines the authority and dignity of a court. Civil contempt is wilful disobedience of a court order; criminal contempt scandalizes the court." },
+            { term: "Limitation Period", category: "common", definition: "The legally prescribed time limit within which a legal action must be initiated. Under the Limitation Act 1963, different suits (civil, criminal, property) have different periods — failing to file within time bars the claim." },
+            { term: "Prima Facie", category: "common", definition: "A Latin phrase meaning 'at first sight'. A prima facie case is one that appears sufficient to establish a fact or raise a presumption unless contradicted, requiring the opposite party to respond." },
+            { term: "Estoppel", category: "common", definition: "A legal principle preventing a party from asserting a fact or claim that contradicts a previous position they took, when another party has reasonably relied on that earlier position to their detriment." },
+            { term: "Subpoena", category: "common", definition: "A court order compelling a person to appear and testify (Subpoena ad Testificandum) or to produce documents (Subpoena Duces Tecum). Non-compliance can amount to contempt of court." },
+            { term: "Rejoinder", category: "common", definition: "In civil proceedings, the defendant's reply to the plaintiff's replication. In general usage, any reply or response made to a previous argument in legal pleadings." },
+            { term: "Plaint", category: "common", definition: "The formal document by which a plaintiff initiates a civil suit in a court. It states the parties, facts, cause of action, reliefs claimed, and valuation of the suit for court fee purposes." },
+            { term: "FIR (First Information Report)", category: "common", definition: "The first complaint registered with the police about the commission of a cognizable offence. Under BNSS 2023, it can be filed at any police station (Zero FIR) and must be registered without delay." },
+            { term: "Lok Adalat", category: "common", definition: "An alternative dispute resolution forum under the Legal Services Authorities Act, 1987. Disputes settled at Lok Adalat are treated as decrees of civil courts and are final — no court fee is charged and no appeal lies." },
+            { term: "Mediation", category: "common", definition: "A voluntary, confidential process in which a neutral third party (mediator) facilitates dialogue between disputing parties to help them reach a mutually acceptable settlement." },
+            { term: "Arbitration", category: "common", definition: "An alternative dispute resolution mechanism under the Arbitration and Conciliation Act, 1996, where disputes are decided by a privately appointed arbitrator(s) whose award is binding and enforceable like a court decree." },
+            { term: "Legal Notice", category: "common", definition: "A formal written communication served by one party to another before initiating legal proceedings. It is a statutory prerequisite in many cases (e.g., suits against government) and serves as a last opportunity to resolve the dispute amicably." },
+
+            // PROPERTY & REVENUE LAW
+            { term: "Sale Deed", category: "common", definition: "The primary legal instrument by which ownership of immovable property (land or building) is transferred from seller to buyer. It must be compulsorily registered under the Registration Act, 1908 at the Sub-Registrar's office by paying stamp duty. A registered Sale Deed is the strongest title document establishing absolute ownership of real estate and is admissible as primary evidence under BSA 2023." },
+            { term: "Power of Attorney (PoA)", category: "common", definition: "A legal instrument under the Powers of Attorney Act, 1882, authorizing one person (the agent or attorney-in-fact) to act on behalf of another (the principal) in specified legal, financial, or property transactions. A General PoA confers broad representation powers; a Special PoA is restricted to a single specified transaction such as property registration. PoA does not transfer ownership — it transfers authority to act." },
+            { term: "Mutation (Dakhil-Kharij)", category: "common", definition: "The administrative process of updating government revenue records (Jamabandi, Fard, or Khasra/Khatoni) to reflect a change of ownership after property transfer by sale, inheritance, gift, or court order. Mutation is essential for establishing actual possession, paying property tax in the new owner's name, and for availing government services connected to the property. It is not equivalent to ownership — that rests in the registered Sale Deed." },
+            { term: "Stay Order", category: "common", definition: "A temporary judicial order issued by a court that suspends the operation or execution of a lower court's decision, ongoing legal proceedings, or a government action until the court orders otherwise. A party applies for a stay to preserve the status quo and prevent irreversible harm during a pending appeal or challenge. A stay can be conditional (requiring certain terms to be met) or unconditional." },
+            { term: "SARFAESI Act", category: "common", definition: "The Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002. This central banking law empowers scheduled commercial banks and financial institutions to auction or seize the mortgaged residential or commercial properties of loan defaulters (Non-Performing Assets) without the requirement of court intervention, provided the account has been classified as NPA for over 90 days. Borrowers have a right to challenge the action before the Debt Recovery Tribunal (DRT)." },
+            { term: "Mesne Profits", category: "common", definition: "Compensation claimed by a rightful owner from a person who wrongfully occupied their property, equivalent to the profits that the wrongful occupant actually received or could have received from the property during the period of unauthorized possession. Claimed alongside a suit for possession of immovable property under the CPC/BNSS framework." },
+            { term: "Easement Rights", category: "common", definition: "A right, as defined under the Indian Easements Act, 1882, which the owner of one piece of land (dominant heritage) has over another's land (servient heritage) for the beneficial enjoyment of their own property. Common easements include rights of way (passage), rights of light and air, and rights to draw water. Easements can be acquired by express grant, prescription (long use), or necessity." },
+
+            // LABOUR & SERVICE LAW
+            { term: "Gratuity", category: "common", definition: "A statutory lump-sum ex-gratia payment made by an employer to an employee under the Payment of Gratuity Act, 1972. It becomes payable after a minimum of 5 continuous years of service (except in cases of death or disablement, where no minimum service period applies). Calculated at 15 days of last drawn salary per completed year of service, subject to a statutory maximum ceiling of Rs. 20 lakhs." },
+            { term: "Provident Fund (EPF)", category: "common", definition: "A mandatory government-regulated retirement savings programme governed by the Employees' Provident Funds and Miscellaneous Provisions Act, 1952. Both employer and employee contribute 12% of the employee's basic salary monthly to the EPF Trust, managed by the Employees' Provident Fund Organisation (EPFO). The accumulated fund can be withdrawn on retirement, permanent disability, resignation after 2 months of unemployment, or for specified purposes like housing." },
+            { term: "Gratuity Forfeiture", category: "common", definition: "Under Section 4(6) of the Payment of Gratuity Act, 1972, an employer may wholly or partially forfeit an employee's gratuity if their services were terminated due to wilful omission or negligence causing loss or damage, or if the employee has been convicted for an offence involving moral turpitude." },
+            { term: "Samadhan Portal", category: "common", definition: "An online grievance registration and tracking platform operated by the Haryana Labour Department (and similarly by many other state labour departments) where workers can file complaints about wage theft, wrongful termination, EPF defaults, and other labour law violations. Complaints are automatically forwarded to the concerned Labour Inspector for investigation and resolution." },
+
+            // ADDITIONAL FAMILY / MATRIMONIAL LAW
+            { term: "Mutual Consent Divorce", category: "common", definition: "A consensual dissolution of marriage under Section 13B of the Hindu Marriage Act, 1955 (or equivalent provisions in other personal laws) where both spouses jointly agree to end the marriage. The petition requires both parties to have lived separately for at least one year. A mandatory cooling-off period of 6 months (waivable by the court) is prescribed between the first and second motions to allow opportunity for reconciliation." },
+            { term: "Restitution of Conjugal Rights", category: "common", definition: "A matrimonial remedy under Section 9 of the Hindu Marriage Act, 1955. When either spouse has unreasonably withdrawn from the other's society without reasonable cause, the aggrieved spouse may petition the court for a decree directing the withdrawing spouse to resume cohabitation. Failure to comply for a period of one year is also a ground for divorce." },
+            { term: "Maintenance (Section 144 BNSS)", category: "bnss", definition: "A court-ordered periodic monetary payment awarded to a dependent spouse, minor child, or parent who is unable to maintain themselves, by a spouse/parent who has sufficient means. Under Section 144 of the BNSS 2023 (replacing old CrPC Section 125), a Magistrate can award interim maintenance within 60 days. Non-payment of court-ordered maintenance is punishable with imprisonment for a term up to one month per month of default." },
+
+            // ADDITIONAL BNS 2023
+            { term: "BNS Section 152", category: "bns", definition: "Replaces the old sedition law (IPC 124A). Criminalizes acts that excite secession, armed rebellion, or subversive activities against India, or assist foreign states in waging war against India. Unlike the old IPC sedition provision, it does not criminalise mere criticism of the government, focusing only on acts endangering the sovereignty, unity, and integrity of India." },
+            { term: "BNS Section 85", category: "bns", definition: "Punishes a husband or a relative of the husband who subjects a woman to cruelty — both physical cruelty and coercive conduct to force unlawful property demands (dowry harassment). Directly replaced IPC 498A and is classified as a Cognizable, Non-Bailable offence carrying imprisonment of up to 3 years and fine." },
+            { term: "Community Service (BNS)", category: "bns", definition: "A reformative, non-custodial punishment newly introduced under BNS 2023 for minor first-time offences (e.g., petty defamation under Section 356). Offenders are directed to perform unpaid work for the benefit of the community in lieu of jail time, reflecting a shift toward rehabilitative justice." },
+
+            // ADDITIONAL BNSS 2023
+            { term: "Forensic Expert (BNSS Mandate)", category: "bnss", definition: "BNSS 2023 mandates that a forensic expert must visit and examine crime scenes for serious offences punishable by 7 years or more imprisonment. Forensic examination findings are admissible as expert evidence under BSA 2023. This requirement is phased — states with forensic infrastructure must comply immediately; others on a notified timeline." },
+            { term: "Trial in Absentia (BNSS Section 356)", category: "bnss", definition: "A significant new provision allowing courts to conduct criminal trials against proclaimed offenders (fugitives who have evaded service of summons) even in their absence, provided certain procedural safeguards are followed. This aims to prevent accused persons from escaping justice by simply remaining untraceable or fleeing the country." },
+
+            // ADDITIONAL BSA 2023
+            { term: "Digital Evidence Certificate (BSA Section 63)", category: "bsa", definition: "Under BSA 2023, electronic records such as emails, WhatsApp messages, CCTV footage, and GPS data must be accompanied by a certificate issued by the responsible official of the device/server, authenticating the integrity of the data. Without this certificate, electronic evidence may not be admitted as primary evidence, making it a critical procedural requirement for prosecutions relying on digital proof." },
+            { term: "Hostile Witness (BSA)", category: "bsa", definition: "A witness who, despite having given a previous statement supporting the prosecution, turns adverse during trial and deposes against the party that called them. Under BSA, a court may allow a party to cross-examine their own hostile witness. Contradictions between their trial testimony and prior statement can be used to discredit them." },
+
+            // ADDITIONAL GENERAL CIVIL
+            { term: "Consumer Forum (DCDRC)", category: "common", definition: "The District Consumer Disputes Redressal Commission is the first-tier forum for filing consumer complaints against defective products, unfair trade practices, or deficient services under the Consumer Protection Act, 2019. Its jurisdiction covers claims up to Rs. 1 crore. Filing fees are minimal, proceedings are relatively fast, and there is no mandatory legal representation required. Appeals lie to the State Commission and then to the National Commission (NCDRC)." },
+            { term: "E-DAAKHIL Portal", category: "common", definition: "An electronic filing portal launched by the National Consumer Disputes Redressal Commission (NCDRC) enabling citizens to file consumer complaints online across all three tiers of consumer forums (District, State, National) from anywhere in India. It eliminates the need for physical presence, provides digitized case tracking, and supports completely paperless proceedings — significantly improving access to consumer justice." },
+            { term: "Bima Lokpal (Insurance Ombudsman)", category: "common", definition: "An independent, cost-free alternative dispute resolution authority established under the Insurance Regulatory and Development Authority of India (IRDAI) framework to resolve complaints against insurance companies. Any individual policyholder can approach the Bima Lokpal for grievances relating to claim rejection, policy disputes, or premium refunds, where the disputed amount does not exceed Rs. 50 lakhs. Awards by the Ombudsman are binding on the insurer." },
+            { term: "Writ Jurisdiction", category: "const", definition: "The constitutional power vested in the Supreme Court (under Article 32) and all High Courts (under Article 226) to issue prerogative writs — Habeas Corpus, Mandamus, Certiorari, Prohibition, and Quo Warranto — for the enforcement of Fundamental Rights or for any other legal purpose. The Supreme Court's writ jurisdiction for Fundamental Rights enforcement cannot be suspended except during a National Emergency under Article 352." },
+            { term: "Double Jeopardy (Article 20(2))", category: "const", definition: "A fundamental protection under Article 20(2) of the Constitution providing that no person shall be prosecuted and punished for the same offence more than once. Rooted in the common law principle 'nemo debet bis vexari' (no one shall be twice troubled for the same cause). It prevents the State from repeatedly prosecuting individuals on the same facts after acquittal or conviction." }
+        ];
+
+        // FLASHCARD QUIZ DECK DATA (IPC vs BNS)
+        const flashcardDeckData = [
+            { id: "1", oldStatute: "IPC Section 302", oldDesc: "Punishment for Murder charges", newStatute: "BNS Section 103(1)", newDesc: "The classic IPC 302 transition to BNS 103(1); penal measures remain capital/life terms." },
+            { id: "2", oldStatute: "IPC Section 420", oldDesc: "Cheating & Property Inducement", newStatute: "BNS Section 318(4)", newDesc: "Now codified within fraud/cheating chapters under Section 318." },
+            { id: "3", oldStatute: "IPC Section 379", oldDesc: "Simple Theft penalties", newStatute: "BNS Section 303(2)", newDesc: "Theft has shifted to BNS Section 303. Simple theft penalties are preserved." },
+            { id: "4", oldStatute: "IPC Section 120B", oldDesc: "Criminal Conspiracy", newStatute: "BNS Section 61", newDesc: "Now part of Chapter IV representing abetment, conspiracy, and attempts." },
+            { id: "5", oldStatute: "IPC Section 498A", oldDesc: "Cruelty by Husband/Relatives", newStatute: "BNS Section 85", newDesc: "Now prioritized under focused chapters concerning offenses against women." }
+        ];
+
+        let currentFlashcardIndex = 0;
+
+        // Tab Controller
+        function switchTab(tabId) {
+            currentTab = tabId;
+            const sections = document.querySelectorAll('.app-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            // Reset Tab Buttons
+            const tabButtons = document.querySelectorAll('nav button');
+            tabButtons.forEach(btn => btn.classList.remove('nav-tab-active'));
+
+            // Show selected section
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('nav-tab-active');
+        }
+
+        // Section 1: Scenario Rights Explainer Selector
+        function updateScenario() {
+            const val = document.getElementById('scenario-select').value;
+            const output = document.getElementById('rights-output');
+            if (val && scenarioDatabase[val]) {
+                output.innerHTML = scenarioDatabase[val];
+            } else {
+                output.innerHTML = '<p class="italic text-gray-500">Please choose a legal dispute category to retrieve constitutional directives and immediate action guidelines.</p>';
+            }
+        }
+
+        // Interactive Criminal Procedure Roadmap Under BNSS
+        const procedureSteps = {
+            1: `<strong>1. Incident & Zero FIR (BNSS Section 173):</strong> When a crime occurs, you can register an FIR at ANY police station across India via "Zero FIR" protocols. You do not need to be within the local police station limits. The case will automatically be transferred to the correct police station jurisdiction.`,
+            2: `<strong>2. Preliminary Enquiry:</strong> For offenses carrying punishments between 3 to 7 years, the Station House Officer (SHO) can run a preliminary enquiry within 14 days to establish whether a prima facie criminal case is evident before declaring formal custody registers.`,
+            3: `<strong>3. Investigation & Arrest Safeguards (BNSS Section 35):</strong> Investigating officers collect electronic and physical evidence. For arbitrary arrests, an "Arrest Memo" must be verified, and the station must display names of arrested persons dynamically. Detainees must be presented before a magistrate within 24 hours.`,
+            4: `<strong>4. Charge Sheet Filing & Court Trial:</strong> On compiling witness statements, the police submit a detailed Final Report (Charge Sheet) to the Judicial Magistrate to start the trial stage and determine sentencing.`
+        };
+
+        function showProcedureStep(stepId) {
+            const displayBox = document.getElementById('procedure-display-box');
+            if (procedureSteps[stepId]) {
+                displayBox.innerHTML = `<p>${procedureSteps[stepId]}</p>`;
+            }
+        }
+
+        // Section 2: Converter Search Logic
+        function runConverterSearch() {
+            const q = document.getElementById('converter-search').value.trim().toLowerCase();
+            const resultsDiv = document.getElementById('converter-results');
+
+            if (!q) {
+                resultsDiv.innerHTML = `
+                    <div class="p-6 bg-[#FDFBF7] border border-[#D1C7BD] text-center italic text-gray-500">
+                        Enter an old Indian Penal Code section or select a quick reference item to get started.
+                    </div>
+                `;
+                return;
+            }
+
+            const matches = converterDatabase.filter(item => 
+                item.ipc.toLowerCase().includes(q) || 
+                item.name.toLowerCase().includes(q)
+            );
+
+            if (matches.length > 0) {
+                resultsDiv.innerHTML = matches.map(item => `
+                    <div class="p-5 bg-[#FDFBF7] border-l-4 border-[#6B1D2F] border-y border-r border-[#D1C7BD] space-y-3">
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="font-bold text-sm text-[#0F1E36]">IPC Section ${item.ipc} (Old Code)</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 bg-[#6B1D2F] text-white">${item.bns} (New BNS 2023)</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 text-sm">${item.name}</h4>
+                        <p class="text-xs text-gray-600">${item.details}</p>
+                        
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-[#D1C7BD]/40">
+                            <span class="badge-law rounded-sm text-xs ${item.cognizable.includes('Cognizable') && !item.cognizable.includes('Non') ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-gray-50 text-gray-700 border border-gray-200'}">${item.cognizable}</span>
+                            <span class="badge-law rounded-sm text-xs ${item.bailable.includes('Non') ? 'bg-orange-50 text-orange-700 border border-orange-200' : 'bg-green-50 text-green-700 border border-green-200'}">${item.bailable}</span>
+                            <span class="badge-law rounded-sm text-xs bg-[#F5EFEB] text-[#0F1E36] border border-[#D1C7BD]">Punishment: ${item.punishment}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="p-6 bg-[#FDFBF7] border border-[#D1C7BD] text-center text-xs text-gray-600">
+                        No precise transition found for "<strong>${q}</strong>". Feel free to check if it has been codified under general chapters of the BNS.
+                    </div>
+                `;
+            }
+        }
+
+        function setConverterQuick(sectionNo) {
+            document.getElementById('converter-search').value = sectionNo;
+            runConverterSearch();
+        }
+
+        // Section 3: High Court Directory Dropdown
+        function updateCourtDirectory() {
+            const val = document.getElementById('court-select').value;
+            const display = document.getElementById('court-display');
+
+            if (val && courtDirectory[val]) {
+                const court = courtDirectory[val];
+                display.innerHTML = `
+                    <div class="space-y-4">
+                        <h4 class="text-xl serif-title text-[#6B1D2F] font-semibold">${court.title}</h4>
+                        <div class="text-sm space-y-2 text-gray-800">
+                            <p><strong>Official Registry Address:</strong> ${court.location}</p>
+                            <p><strong>Contact Helpline:</strong> <a href="tel:${court.phone.split(' ')[0]}" class="text-[#0F1E36] font-semibold underline hover:text-[#6B1D2F]">${court.phone}</a></p>
+                            <p><strong>E-Filing Portal / Website:</strong> <a href="${court.website}" target="_blank" class="text-blue-700 hover:underline">${court.website}</a></p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                display.innerHTML = '<p class="text-gray-500 italic text-center py-6">Select a High Court above to load official directories.</p>';
+            }
+        }
+
+        // Section 4: Live Parameter Template Auto-Filler
+        let activeTemplateKey = '';
+        
+        function updateTemplateSelection() {
+            const val = document.getElementById('template-select').value;
+            const block = document.getElementById('template-display');
+            const fieldsContainer = document.getElementById('auto-fields-container');
+            
+            if (val && templatesDatabase[val]) {
+                activeTemplateKey = val;
+                const templateObj = templatesDatabase[val];
+                
+                // Build interactive parameter input controls
+                fieldsContainer.innerHTML = templateObj.params.map(param => `
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-700 mb-1">${param.label}</label>
+                        <input type="text" id="param-${param.id}" value="${param.default}" oninput="generateFilledTemplate()" class="w-full p-2 text-xs bg-white border border-[#D1C7BD] focus:outline-none focus:border-[#6B1D2F]">
+                    </div>
+                `).join('');
+                
+                generateFilledTemplate();
+                block.classList.remove('hidden');
+            } else {
+                block.classList.add('hidden');
+            }
+        }
+
+        function generateFilledTemplate() {
+            if (!activeTemplateKey || !templatesDatabase[activeTemplateKey]) return;
+            
+            const templateObj = templatesDatabase[activeTemplateKey];
+            let contentText = templateObj.raw;
+            
+            // Loop and replace parameters in real-time
+            templateObj.params.forEach(param => {
+                const inputEl = document.getElementById(`param-${param.id}`);
+                const valueVal = inputEl ? inputEl.value : param.default;
+                const pattern = new RegExp(`{${param.id}}`, 'g');
+                contentText = contentText.replace(pattern, valueVal);
+            });
+            
+            document.getElementById('template-text').textContent = contentText;
+        }
+
+        function copyDocumentText() {
+            const text = document.getElementById('template-text').textContent;
+            
+            // Standard safe programmatic clipboard backup for isolated frames
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showNotification("Document layout successfully copied to your clipboard!");
+        }
+
+        function printDocumentCanvas() {
+            window.print();
+        }
+
+        // Section 5: Glossary rendering and filtering
+        function renderGlossary() {
+            const wrapper = document.getElementById('glossary-wrapper');
+            let filtered = glossaryDatabase;
+
+            if (glossaryActiveCategory !== 'all') {
+                filtered = glossaryDatabase.filter(item => item.category === glossaryActiveCategory);
+            }
+
+            if (filtered.length === 0) {
+                wrapper.innerHTML = `<p class="italic text-center text-gray-500 py-6 text-sm">No statutory definitions currently selected under this tab.</p>`;
+                return;
+            }
+
+            wrapper.innerHTML = filtered.map(item => {
+                let badgeColor = "bg-gray-200 text-gray-800";
+                let badgeText = "General Civil";
+                if (item.category === 'const') { badgeColor = "bg-[#0F1E36] text-[#FDFBF7]"; badgeText = "Constitution"; }
+                else if (item.category === 'bns') { badgeColor = "bg-[#6B1D2F] text-[#FDFBF7]"; badgeText = "BNS 2023"; }
+                else if (item.category === 'bnss') { badgeColor = "bg-amber-800 text-[#FDFBF7]"; badgeText = "BNSS 2023"; }
+                else if (item.category === 'bsa') { badgeColor = "bg-teal-800 text-[#FDFBF7]"; badgeText = "BSA 2023"; }
+
+                return `
+                    <div class="pt-5 pb-2 glossary-card space-y-2">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-lg text-[#0F1E36] font-mono">${item.term}</h4>
+                            <span class="text-xs uppercase px-2 py-0.5 rounded ${badgeColor} font-semibold">${badgeText}</span>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">${item.definition}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterGlossaryCategory(cat) {
+            glossaryActiveCategory = cat;
+            
+            // Reset categories buttons style
+            const btns = ['all', 'const', 'bns', 'bnss', 'bsa', 'common'];
+            btns.forEach(b => {
+                const el = document.getElementById('btn-cat-' + b);
+                if (b === cat) {
+                    el.classList.remove('bg-[#F5EFEB]', 'text-[#0F1E36]');
+                    el.classList.add('bg-[#0F1E36]', 'text-[#FDFBF7]');
+                } else {
+                    el.classList.add('bg-[#F5EFEB]', 'text-[#0F1E36]');
+                    el.classList.remove('bg-[#0F1E36]', 'text-[#FDFBF7]');
+                }
+            });
+
+            renderGlossary();
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase().trim();
+            const cards = document.getElementsByClassName('glossary-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let term = cards[i].getElementsByTagName('h4')[0].textContent.toLowerCase();
+                let definition = cards[i].getElementsByTagName('p')[0].textContent.toLowerCase();
+
+                if (term.includes(q) || definition.includes(q)) {
+                    cards[i].classList.remove('hidden');
+                } else {
+                    cards[i].classList.add('hidden');
+                }
+            }
+        }
+
+        // Mentorship Flip Card Deck Interactions
+        function toggleCardFlip() {
+            const card = document.getElementById('flashcard-deck');
+            card.classList.toggle('flipped');
+        }
+
+        function renderFlashcard() {
+            const cardData = flashcardDeckData[currentFlashcardIndex];
+            document.getElementById('card-front-title').textContent = cardData.oldStatute;
+            document.getElementById('card-back-title').textContent = cardData.newStatute;
+            document.getElementById('card-back-desc').textContent = cardData.newDesc;
+            document.getElementById('flashcard-counter').textContent = `${currentFlashcardIndex + 1} / ${flashcardDeckData.length}`;
+            
+            // Ensure card starts facing front when shifting index
+            document.getElementById('flashcard-deck').classList.remove('flipped');
+        }
+
+        function prevFlashcard() {
+            if (currentFlashcardIndex > 0) {
+                currentFlashcardIndex--;
+                renderFlashcard();
+            }
+        }
+
+        function nextFlashcard() {
+            if (currentFlashcardIndex < flashcardDeckData.length - 1) {
+                currentFlashcardIndex++;
+                renderFlashcard();
+            }
+        }
+
+        // 6. SOS EMERGENCY CONTROLLER
+        const sosDatabase = {
+            police: `
+                <p><strong>Rights Stopped/Questioned:</strong> You are protected by Section 35 of the BNSS 2023. Officers cannot detain you arbitrarily. If they demand interrogation, politely request to contact your lawyer and trusted family members before offering statements.</p>
+                <p><strong>Search Rules:</strong> You cannot be physically assaulted or forced to confess. Women can only be searched or held in the presence of a female officer, and strictly within daytime hours.</p>
+            `,
+            fir: `
+                <p><strong>Refused FIR Procedure:</strong> Under Section 173 of the BNSS 2023, police are mandated to record information about cognizable offenses. If local station authorities refuse, you possess statutory legal rights to invoke the <strong>Zero FIR</strong> clause.</p>
+                <p><strong>Zero FIR:</strong> File your FIR at any local police station in Gurugram, regardless of the physical jurisdiction where the offense occurred. It will then be officially transferred to the relevant zone.</p>
+            `,
+            arrest: `
+                <p><strong>Arrest Mandate Safeguards:</strong> An officer making a formal arrest must wear clear, identifiable name tags. Under Section 35 BNSS, a formal "Arrest Memo" must be written, declaring the exact time and location, witnessed by at least one local relative or neighborhood companion.</p>
+                <p><strong>24-Hour Rule:</strong> You have the constitutional right to be produced before a judicial magistrate within 24 hours of arrest. Demand your mandatory health inspection upon arrival.</p>
+            `
+        };
+
+        const flowchartData = {
+    start: {
+        text: "Scenario: A police officer stops you on the street. Are you told you are under arrest?",
+        options: [
+            { text: "Yes, I am under arrest", next: "arrested" },
+            { text: "No, just questioning", next: "questioning" }
+        ]
+    },
+    arrested: {
+        text: " **Your Rights:** 1. Demand to know the grounds of arrest (Sec 47 BNSS). 2. You have the right to remain silent—do not confess under coercion. 3. You have the right to inform a family member/friend immediately.",
+        options: [{ text: "Restart Guide", next: "start" }]
+    },
+    questioning: {
+        text: " **Your Rights:** You are technically free to leave unless detained. Ask calmly, 'Am I free to go?'. If yes, walk away. If no, you are being detained; do not resist physically, but state that you wish to speak to a lawyer.",
+        options: [{ text: "Restart Guide", next: "start" }]
+    }
+};
+
+function nextFlowStep(choice) {
+    const container = document.getElementById('flowchart-container');
+    const textEl = document.getElementById('flowchart-text');
+    const optionsEl = document.getElementById('flowchart-options');
+    
+    let step = flowchartData[choice];
+    if (!step) return;
+
+    // Simple markdown-to-html translation for bold text
+    textEl.innerHTML = step.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    optionsEl.innerHTML = '';
+
+    step.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.textContent = opt.text;
+        btn.className = "bg-[#0F1E36] text-white px-4 py-2 rounded hover:bg-opacity-90 transition text-sm";
+        btn.onclick = () => nextFlowStep(opt.next);
+        optionsEl.appendChild(btn);
+    });
+}
+       
+        function triggerSOS(key) {
+            const modal = document.getElementById('sos-modal');
+            const title = document.getElementById('sos-title');
+            const content = document.getElementById('sos-content');
+
+            if (sosDatabase[key]) {
+                const headings = {
+                    police: "Emergency: Interrogated or Detained",
+                    fir: "Emergency: Station Officer Refused FIR Registration",
+                    arrest: "Emergency: Arrest Protections & Legal Memo Rules"
+                };
+
+                title.textContent = headings[key];
+                content.innerHTML = sosDatabase[key];
+                modal.classList.remove('hidden');
+                
+                // Auto Scroll up to the modal
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function closeSOS() {
+            document.getElementById('sos-modal').classList.add('hidden');
+        }
+
+        // Lux Parchment Mode Toggle
+        function toggleParchmentMode() {
+            document.body.classList.toggle('parchment-mode');
+        }
+
+        // In-App Toast System (No ugly alert boxes)
+        function showNotification(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 3000);
+        }
+
+        function handleContribution(event) {
+    event.preventDefault();
+    
+    // In a real production app, this would send data to a backend (like Firebase or Node.js)
+    const name = document.getElementById('contribName').value;
+    const topic = document.getElementById('contribTopic').value;
+    const text = document.getElementById('contribText').value;
+
+    console.log("New Contribution Submitted:", { name, topic, text });
+
+    // Show success state
+    document.getElementById('submissionSuccess').classList.remove('hidden');
+    document.getElementById('contribForm').reset();
+
+    // Hide success message after 5 seconds
+    setTimeout(() => {
+        document.getElementById('submissionSuccess').classList.add('hidden');
+    }, 5000);
+}
+
+        window.onload = function() {
+            renderGlossary();
+            renderFlashcard();
+            showProcedureStep(1); // Set first roadmap step as default
+        };
+    </script>
+</body>
+</html>
